@@ -1,8 +1,8 @@
 # ¿Qué Comemos Hoy?
 
-![Versión](https://img.shields.io/badge/version-3.1.1-blue)
-![Expo](https://img.shields.io/badge/Expo-52-000?logo=expo)
-![React Native](https://img.shields.io/badge/React%20Native-0.76.9-61DAFB?logo=react)
+![Versión](https://img.shields.io/badge/version-3.3.0-blue)
+![Expo](https://img.shields.io/badge/Expo-58-000?logo=expo)
+![React Native](https://img.shields.io/badge/React%20Native-0.88.1-61DAFB?logo=react)
 ![Supabase](https://img.shields.io/badge/Supabase-Postgres-3FCF8E?logo=supabase&logoColor=white)
 
 Aplicación móvil para gestionar recetas y crear menús semanales con una estética neobrutalista, sincronizada con Supabase y pensada para uso diario.
@@ -47,7 +47,7 @@ Esta aplicación, desarrollada con React Native y Expo, te permite gestionar tus
 
 ## Stack Tecnológico
 
-- **Core:** React Native 0.76.9, Expo 52
+- **Core:** React Native 0.88.1, Expo 58
 - **Navegación:** React Navigation (Bottom Tabs, Native Stack)
 - **Backend:** Supabase JS (PostgreSQL)
 - **Storage Local:** AsyncStorage
@@ -91,7 +91,7 @@ EXPO_PUBLIC_SUPABASE_URL=tu-url-de-supabase
 EXPO_PUBLIC_SUPABASE_ANON_KEY=tu-clave-anon-de-supabase
 ```
 
-Estas variables son consumidas a través del plugin `react-native-dotenv`, configurado en `babel.config.js`.
+Estas variables son inyectadas automáticamente por Expo CLI a través de `process.env.EXPO_PUBLIC_*`.
 
 ## Configuración del Backend (Supabase)
 
@@ -103,7 +103,7 @@ El proyecto requiere dos tablas en tu base de datos de Supabase:
 
 2.  **Tabla `weekly_menus`:**
     - **Campos:** `id` (text, usando el día: "lunes", "martes", etc.), `menu_data` (json).
-    - **Referencia en código:** `data/api.js` (`obtenerMenuSemanal`, `actualizarRecetaDelDia`).
+    - **Referencia en código:** `data/api.js` (`obtenerMenuSemanalSinInicializar`, `actualizarRecetaDelDia`).
 
 ## Scripts Disponibles
 

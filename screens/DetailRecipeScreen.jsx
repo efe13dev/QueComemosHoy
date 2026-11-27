@@ -1,4 +1,8 @@
-import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
+import {
+  Ionicons,
+  MaterialCommunityIcons,
+  MaterialIcons as Icon,
+} from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
@@ -15,7 +19,6 @@ import {
   TextInput,
   View,
 } from "react-native";
-import Icon from "react-native-vector-icons/MaterialIcons";
 import { captureRef } from "react-native-view-shot";
 
 import CustomModal from "../components/CustomModal";
@@ -25,6 +28,228 @@ import { hardShadow, outline, theme } from "../utils/theme";
 const SHARE_CARD_LAYOUT_WIDTH = 720;
 const SHARE_CARD_CAPTURE_WIDTH = 1080;
 const SHARE_INGREDIENTS_LIMIT = 8;
+
+const ITEM_COLORS = [
+  {
+    border: theme.colors.primary,
+    bg: "#FFFBEB",
+    icon: "silverware-fork-knife",
+  },
+  { border: theme.colors.secondary, bg: "#F5F0FF", icon: "pot-steam" },
+  { border: theme.colors.success, bg: "#EEFBF3", icon: "leaf" },
+  { border: theme.colors.accent, bg: "#FFF0F0", icon: "fire" },
+];
+
+const BG_ICONS = [
+  {
+    name: "silverware-fork-knife",
+    top: 50,
+    left: 10,
+    size: 34,
+    rotate: "-15deg",
+    color: theme.colors.primary,
+  },
+  {
+    name: "pot-steam",
+    top: 110,
+    right: 20,
+    size: 30,
+    rotate: "10deg",
+    color: theme.colors.secondary,
+  },
+  {
+    name: "food-apple-outline",
+    top: 180,
+    left: 45,
+    size: 28,
+    rotate: "20deg",
+    color: theme.colors.accent,
+  },
+  {
+    name: "chef-hat",
+    top: 250,
+    right: 40,
+    size: 32,
+    rotate: "-8deg",
+    color: theme.colors.success,
+  },
+  {
+    name: "fire",
+    top: 320,
+    left: 12,
+    size: 28,
+    rotate: "12deg",
+    color: theme.colors.accent,
+  },
+  {
+    name: "leaf",
+    top: 390,
+    right: 10,
+    size: 30,
+    rotate: "-20deg",
+    color: theme.colors.success,
+  },
+  {
+    name: "pizza",
+    top: 455,
+    left: 50,
+    size: 32,
+    rotate: "8deg",
+    color: theme.colors.primary,
+  },
+  {
+    name: "food-drumstick-outline",
+    top: 520,
+    right: 30,
+    size: 28,
+    rotate: "-12deg",
+    color: theme.colors.secondary,
+  },
+  {
+    name: "cup-outline",
+    top: 590,
+    left: 18,
+    size: 26,
+    rotate: "18deg",
+    color: theme.colors.primary,
+  },
+  {
+    name: "carrot",
+    top: 660,
+    right: 15,
+    size: 30,
+    rotate: "-10deg",
+    color: theme.colors.success,
+  },
+  {
+    name: "egg-outline",
+    top: 730,
+    left: 40,
+    size: 28,
+    rotate: "15deg",
+    color: theme.colors.accent,
+  },
+  {
+    name: "noodles",
+    top: 800,
+    right: 25,
+    size: 30,
+    rotate: "-18deg",
+    color: theme.colors.secondary,
+  },
+  {
+    name: "fish",
+    top: 870,
+    left: 8,
+    size: 32,
+    rotate: "6deg",
+    color: theme.colors.primary,
+  },
+  {
+    name: "bread-slice-outline",
+    top: 940,
+    right: 35,
+    size: 28,
+    rotate: "-22deg",
+    color: theme.colors.accent,
+  },
+  {
+    name: "cookie-outline",
+    top: 1010,
+    left: 48,
+    size: 28,
+    rotate: "14deg",
+    color: theme.colors.secondary,
+  },
+  {
+    name: "blender-outline",
+    top: 1080,
+    right: 18,
+    size: 30,
+    rotate: "-5deg",
+    color: theme.colors.success,
+  },
+  {
+    name: "silverware-variant",
+    top: 1150,
+    left: 15,
+    size: 30,
+    rotate: "10deg",
+    color: theme.colors.primary,
+  },
+  {
+    name: "food-steak",
+    top: 1220,
+    right: 22,
+    size: 28,
+    rotate: "-14deg",
+    color: theme.colors.accent,
+  },
+  {
+    name: "kettle-outline",
+    top: 1290,
+    left: 42,
+    size: 28,
+    rotate: "8deg",
+    color: theme.colors.secondary,
+  },
+  {
+    name: "fruit-cherries",
+    top: 1360,
+    right: 12,
+    size: 30,
+    rotate: "-10deg",
+    color: theme.colors.success,
+  },
+  {
+    name: "food-croissant",
+    top: 1430,
+    left: 10,
+    size: 32,
+    rotate: "16deg",
+    color: theme.colors.primary,
+  },
+  {
+    name: "mushroom-outline",
+    top: 1500,
+    right: 38,
+    size: 28,
+    rotate: "-18deg",
+    color: theme.colors.accent,
+  },
+  {
+    name: "ice-cream",
+    top: 1570,
+    left: 35,
+    size: 30,
+    rotate: "6deg",
+    color: theme.colors.secondary,
+  },
+  {
+    name: "corn",
+    top: 1640,
+    right: 15,
+    size: 28,
+    rotate: "-12deg",
+    color: theme.colors.success,
+  },
+  {
+    name: "chili-mild-outline",
+    top: 1710,
+    left: 20,
+    size: 30,
+    rotate: "20deg",
+    color: theme.colors.accent,
+  },
+  {
+    name: "pot-mix-outline",
+    top: 1780,
+    right: 28,
+    size: 32,
+    rotate: "-8deg",
+    color: theme.colors.primary,
+  },
+];
 
 const DetailRecipe = ({ route }) => {
   const { id } = route.params;
@@ -220,12 +445,11 @@ const DetailRecipe = ({ route }) => {
   }, []);
 
   // Función para manejar el cambio de altura del input
-  const handleContentSizeChange = (id, height) => {
-    setInputHeights((prev) => ({
-      ...prev,
-      [id]: height,
-    }));
-  };
+  const handleContentSizeChange = useCallback((id, height) => {
+    setInputHeights((prev) =>
+      prev[id] === height ? prev : { ...prev, [id]: height },
+    );
+  }, []);
 
   const handleShare = useCallback(async () => {
     try {
@@ -294,17 +518,6 @@ const DetailRecipe = ({ route }) => {
     }
   }, [recipe]);
 
-  const ITEM_COLORS = [
-    {
-      border: theme.colors.primary,
-      bg: "#FFFBEB",
-      icon: "silverware-fork-knife",
-    },
-    { border: theme.colors.secondary, bg: "#F5F0FF", icon: "pot-steam" },
-    { border: theme.colors.success, bg: "#EEFBF3", icon: "leaf" },
-    { border: theme.colors.accent, bg: "#FFF0F0", icon: "fire" },
-  ];
-
   const renderDecoratedItem = (item, idx, content) => {
     const colorSet = ITEM_COLORS[idx % ITEM_COLORS.length];
 
@@ -371,217 +584,6 @@ const DetailRecipe = ({ route }) => {
       </View>
     );
   };
-
-  const BG_ICONS = [
-    {
-      name: "silverware-fork-knife",
-      top: 50,
-      left: 10,
-      size: 34,
-      rotate: "-15deg",
-      color: theme.colors.primary,
-    },
-    {
-      name: "pot-steam",
-      top: 110,
-      right: 20,
-      size: 30,
-      rotate: "10deg",
-      color: theme.colors.secondary,
-    },
-    {
-      name: "food-apple-outline",
-      top: 180,
-      left: 45,
-      size: 28,
-      rotate: "20deg",
-      color: theme.colors.accent,
-    },
-    {
-      name: "chef-hat",
-      top: 250,
-      right: 40,
-      size: 32,
-      rotate: "-8deg",
-      color: theme.colors.success,
-    },
-    {
-      name: "fire",
-      top: 320,
-      left: 12,
-      size: 28,
-      rotate: "12deg",
-      color: theme.colors.accent,
-    },
-    {
-      name: "leaf",
-      top: 390,
-      right: 10,
-      size: 30,
-      rotate: "-20deg",
-      color: theme.colors.success,
-    },
-    {
-      name: "pizza",
-      top: 455,
-      left: 50,
-      size: 32,
-      rotate: "8deg",
-      color: theme.colors.primary,
-    },
-    {
-      name: "food-drumstick-outline",
-      top: 520,
-      right: 30,
-      size: 28,
-      rotate: "-12deg",
-      color: theme.colors.secondary,
-    },
-    {
-      name: "cup-outline",
-      top: 590,
-      left: 18,
-      size: 26,
-      rotate: "18deg",
-      color: theme.colors.primary,
-    },
-    {
-      name: "carrot",
-      top: 660,
-      right: 15,
-      size: 30,
-      rotate: "-10deg",
-      color: theme.colors.success,
-    },
-    {
-      name: "egg-outline",
-      top: 730,
-      left: 40,
-      size: 28,
-      rotate: "15deg",
-      color: theme.colors.accent,
-    },
-    {
-      name: "noodles",
-      top: 800,
-      right: 25,
-      size: 30,
-      rotate: "-18deg",
-      color: theme.colors.secondary,
-    },
-    {
-      name: "fish",
-      top: 870,
-      left: 8,
-      size: 32,
-      rotate: "6deg",
-      color: theme.colors.primary,
-    },
-    {
-      name: "bread-slice-outline",
-      top: 940,
-      right: 35,
-      size: 28,
-      rotate: "-22deg",
-      color: theme.colors.accent,
-    },
-    {
-      name: "cookie-outline",
-      top: 1010,
-      left: 48,
-      size: 28,
-      rotate: "14deg",
-      color: theme.colors.secondary,
-    },
-    {
-      name: "blender-outline",
-      top: 1080,
-      right: 18,
-      size: 30,
-      rotate: "-5deg",
-      color: theme.colors.success,
-    },
-    {
-      name: "silverware-variant",
-      top: 1150,
-      left: 15,
-      size: 30,
-      rotate: "10deg",
-      color: theme.colors.primary,
-    },
-    {
-      name: "food-steak",
-      top: 1220,
-      right: 22,
-      size: 28,
-      rotate: "-14deg",
-      color: theme.colors.accent,
-    },
-    {
-      name: "kettle-outline",
-      top: 1290,
-      left: 42,
-      size: 28,
-      rotate: "8deg",
-      color: theme.colors.secondary,
-    },
-    {
-      name: "fruit-cherries",
-      top: 1360,
-      right: 12,
-      size: 30,
-      rotate: "-10deg",
-      color: theme.colors.success,
-    },
-    {
-      name: "food-croissant",
-      top: 1430,
-      left: 10,
-      size: 32,
-      rotate: "16deg",
-      color: theme.colors.primary,
-    },
-    {
-      name: "mushroom-outline",
-      top: 1500,
-      right: 38,
-      size: 28,
-      rotate: "-18deg",
-      color: theme.colors.accent,
-    },
-    {
-      name: "ice-cream",
-      top: 1570,
-      left: 35,
-      size: 30,
-      rotate: "6deg",
-      color: theme.colors.secondary,
-    },
-    {
-      name: "corn",
-      top: 1640,
-      right: 15,
-      size: 28,
-      rotate: "-12deg",
-      color: theme.colors.success,
-    },
-    {
-      name: "chili-mild-outline",
-      top: 1710,
-      left: 20,
-      size: 30,
-      rotate: "20deg",
-      color: theme.colors.accent,
-    },
-    {
-      name: "pot-mix-outline",
-      top: 1780,
-      right: 28,
-      size: 32,
-      rotate: "-8deg",
-      color: theme.colors.primary,
-    },
-  ];
 
   return (
     <View style={styles.screenRoot}>
@@ -1156,16 +1158,6 @@ const styles = StyleSheet.create({
     textShadowRadius: 0,
     letterSpacing: 1.2,
   },
-  textTime: {
-    color: theme.colors.textDark,
-    fontSize: 18,
-    marginBottom: 20,
-    textAlign: "center",
-  },
-  spanTime: {
-    color: theme.colors.ink,
-    fontFamily: theme.fonts.bold,
-  },
   titleIngredientsInstructions: {
     fontSize: theme.fontSize.xl,
     fontFamily: theme.fonts.bold,
@@ -1201,46 +1193,6 @@ const styles = StyleSheet.create({
     position: "relative",
     width: "100%",
     marginBottom: 12,
-  },
-  listIngredientsInstructionsPar: {
-    fontSize: 16,
-    paddingVertical: 10,
-    paddingHorizontal: 15,
-    backgroundColor: theme.colors.surface,
-    borderRadius: 0,
-    marginBottom: 8,
-    width: "100%",
-    position: "relative",
-    overflow: "hidden",
-    zIndex: 1,
-    borderTopWidth: 3,
-    borderRightWidth: 3,
-    borderBottomWidth: 3,
-    borderLeftWidth: 8,
-    borderTopColor: theme.colors.border,
-    borderRightColor: theme.colors.border,
-    borderBottomColor: theme.colors.border,
-    borderLeftColor: theme.colors.border,
-  },
-  listIngredientsInstructionsOdd: {
-    fontSize: 16,
-    paddingVertical: 10,
-    paddingHorizontal: 15,
-    backgroundColor: theme.colors.surfaceAlt,
-    borderRadius: 0,
-    marginBottom: 8,
-    width: "100%",
-    position: "relative",
-    overflow: "hidden",
-    zIndex: 1,
-    borderTopWidth: 3,
-    borderRightWidth: 3,
-    borderBottomWidth: 3,
-    borderLeftWidth: 8,
-    borderTopColor: theme.colors.border,
-    borderRightColor: theme.colors.border,
-    borderBottomColor: theme.colors.border,
-    borderLeftColor: theme.colors.border,
   },
   metaRow: {
     flexDirection: "row",
@@ -1433,104 +1385,6 @@ const styles = StyleSheet.create({
     justifyContent: "flex-start",
     paddingTop: 10,
     paddingBottom: 10,
-  },
-  // Estilos para el modal personalizado
-  centeredView: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "rgba(0, 0, 0, 0.5)",
-  },
-  modalView: {
-    width: "80%",
-    backgroundColor: theme.colors.surface,
-    borderRadius: 0,
-    padding: 25,
-    alignItems: "center",
-    ...outline({ width: 3 }),
-    ...hardShadow({ x: 4, y: 4, elevation: 8 }),
-  },
-  modalTitle: {
-    fontSize: 20,
-    fontFamily: theme.fonts.bold,
-    marginBottom: 15,
-    color: theme.colors.textDark,
-    textAlign: "center",
-    textShadowColor: theme.colors.primary,
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 0,
-  },
-  iconContainer: {
-    marginBottom: 15,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  modalText: {
-    marginBottom: 20,
-    textAlign: "center",
-    fontSize: 16,
-    color: theme.colors.textDark,
-    lineHeight: 22,
-  },
-  modalButtons: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    width: "100%",
-  },
-  modalButton: {
-    borderRadius: 0,
-    padding: 12,
-    minWidth: "45%",
-    alignItems: "center",
-    ...outline({ width: 3 }),
-    ...hardShadow({ x: 3, y: 3, elevation: 6 }),
-  },
-  buttonCancel: {
-    backgroundColor: theme.colors.surfaceAlt,
-  },
-  buttonCancelText: {
-    color: theme.colors.textMuted,
-    fontWeight: "bold",
-    fontSize: 16,
-  },
-  buttonDelete: {
-    backgroundColor: theme.colors.danger,
-  },
-  buttonDeleteText: {
-    color: "white",
-    fontWeight: "bold",
-    fontSize: 16,
-  },
-  buttonSuccess: {
-    backgroundColor: theme.colors.success,
-    minWidth: "80%",
-  },
-  buttonSuccessText: {
-    color: theme.colors.ink,
-    fontWeight: "bold",
-    fontSize: 16,
-  },
-  buttonUpdate: {
-    backgroundColor: theme.colors.primary,
-    minWidth: "80%",
-  },
-  buttonUpdateText: {
-    color: theme.colors.ink,
-    fontWeight: "bold",
-    fontSize: 16,
-  },
-  fabShare: {
-    position: "absolute",
-    right: 16,
-    bottom: 24,
-    backgroundColor: theme.colors.accent,
-    width: 56,
-    height: 56,
-    borderRadius: 0,
-    alignItems: "center",
-    justifyContent: "center",
-    ...outline({ width: 3 }),
-    ...hardShadow({ x: 4, y: 4, elevation: 8 }),
   },
   shareCaptureHost: {
     position: "absolute",

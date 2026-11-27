@@ -234,6 +234,7 @@ const SplashScreen = () => {
           <View style={styles.textStack}>
             <Text
               allowFontScaling={false}
+              numberOfLines={1}
               style={[
                 styles.versionText,
                 styles.versionShadow,
@@ -244,6 +245,7 @@ const SplashScreen = () => {
             </Text>
             <Animatable.Text
               allowFontScaling={false}
+              numberOfLines={1}
               animation="neoPulse"
               iterationCount="infinite"
               duration={1100}
@@ -267,6 +269,7 @@ const SplashScreen = () => {
           <View style={styles.textStack}>
             <Text
               allowFontScaling={false}
+              numberOfLines={1}
               style={[
                 styles.taglineText,
                 styles.taglineShadow,
@@ -277,6 +280,7 @@ const SplashScreen = () => {
             </Text>
             <Animatable.Text
               allowFontScaling={false}
+              numberOfLines={1}
               animation="taglineGlitch"
               iterationCount="infinite"
               duration={1200}

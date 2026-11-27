@@ -9,7 +9,6 @@
     "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": true,
-      "newArchEnabled": true,
       "buildNumber": "1"
     },
     "android": {
@@ -18,13 +17,12 @@
         "backgroundColor": "#ffffff"
       },
       "package": "com.eefee.QueComemosHoy",
-      "newArchEnabled": true,
       "versionCode": 1
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "plugins": ["expo-secure-store", "expo-router", "expo-font"],
+    "plugins": ["expo-font"],
     "extra": {
       "eas": {
         "projectId": "5a4bf6e2-4943-41e3-85bd-8f361be42589"

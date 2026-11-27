@@ -9,7 +9,6 @@ import {
 } from "@expo-google-fonts/sora";
 import { useFonts as useLocalFonts } from "expo-font";
 import React from "react";
-import { Text } from "react-native";
 
 import Navigation from "./Navigation";
 
@@ -26,13 +25,6 @@ export default function App() {
   });
 
   if (!soraLoaded || !marioLoaded) return null;
-
-  // Aplicar fuente por defecto a todos los <Text/>
-  Text.defaultProps = Text.defaultProps || {};
-  Text.defaultProps.style = [
-    Text.defaultProps.style,
-    { fontFamily: "Sora_400Regular" },
-  ];
 
   return <Navigation />;
 }

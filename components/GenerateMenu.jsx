@@ -11,7 +11,7 @@ import {
   View,
 } from "react-native";
 import * as Animatable from "react-native-animatable";
-import Svg, { Circle, G, Path, Polygon } from "react-native-svg";
+import Svg, { Circle, Ellipse, G, Path, Rect } from "react-native-svg";
 
 import {
   actualizarRecetaDelDia,
@@ -19,16 +19,13 @@ import {
   obtenerMenuSemanalSinInicializar,
 } from "../data/api";
 import { useResponsive } from "../hooks/useResponsive";
-import { getSeason } from "../utils/season";
 import { hardShadow, outline, theme } from "../utils/theme";
 
 import CustomModal from "./CustomModal";
 import NeoTitle from "./ui/NeoTitle";
-import SeasonalTree from "./ui/SeasonalTree";
 import WeekDayPicker from "./WeekDayPicker";
 
-// Animated wrapper para elementos SVG (debe ir después de todos los imports)
-const AnimatedPolygon = Animated.createAnimatedComponent(Polygon);
+const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
 const DAYS_OF_WEEK = [
   "lunes",
@@ -40,74 +37,298 @@ const DAYS_OF_WEEK = [
   "domingo",
 ];
 
-const DecorStar = ({
+const POT_FLAVORS = [
+  {
+    pot: "#FF4D4D",
+    potAccent: "#FF8585",
+    broth: "#FFB703",
+    bubbles: ["#FFE8A3", "#FFFBEB"],
+    badge: "#22C55E",
+  },
+  {
+    pot: "#8B5CF6",
+    potAccent: "#C4B5FD",
+    broth: "#22C55E",
+    bubbles: ["#BBF7D0", "#F0FDF4"],
+    badge: "#FFB703",
+  },
+  {
+    pot: "#06B6D4",
+    potAccent: "#67E8F9",
+    broth: "#FB923C",
+    bubbles: ["#FED7AA", "#FFF7ED"],
+    badge: "#F472B6",
+  },
+  {
+    pot: "#FFB703",
+    potAccent: "#FDE047",
+    broth: "#EF4444",
+    bubbles: ["#FECACA", "#FEF2F2"],
+    badge: "#8B5CF6",
+  },
+];
+
+const SteamingPot = ({ size = 160, flavorIndex = 0, rotation = -4, style }) => {
+  const palette = POT_FLAVORS[flavorIndex % POT_FLAVORS.length];
+
+  return (
+    <Svg width={size} height={size} viewBox="0 0 160 160" style={style}>
+      <G transform={`rotate(${rotation} 80 86)`}>
+        {/* Sombra dura neobrutalista */}
+        <G transform="translate(5 5)" opacity="0.22">
+          <Rect x="16" y="76" width="128" height="14" rx="5" fill="#000000" />
+          <Path
+            d="M30 70 L130 70 L122 126 Q120 138 106 138 L54 138 Q40 138 38 126 Z"
+            fill="#000000"
+          />
+          <Path d="M34 58 Q80 40 126 58 Z" fill="#000000" />
+        </G>
+
+        {/* Vapor */}
+        <Path
+          d="M54 36 Q48 26 55 18 Q62 10 55 4"
+          fill="none"
+          stroke="#111111"
+          strokeWidth="4"
+          strokeLinecap="round"
+        />
+        <Path
+          d="M80 32 Q74 22 81 13 Q88 5 81 -1"
+          fill="none"
+          stroke="#111111"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+        />
+        <Path
+          d="M106 36 Q100 26 107 18 Q114 10 107 4"
+          fill="none"
+          stroke="#111111"
+          strokeWidth="4"
+          strokeLinecap="round"
+        />
+
+        {/* Asas laterales */}
+        <Rect
+          x="14"
+          y="76"
+          width="22"
+          height="14"
+          rx="5"
+          fill="#111111"
+          stroke="#000000"
+          strokeWidth="3.5"
+        />
+        <Rect
+          x="124"
+          y="76"
+          width="22"
+          height="14"
+          rx="5"
+          fill="#111111"
+          stroke="#000000"
+          strokeWidth="3.5"
+        />
+
+        {/* Caldo burbujeante asomando */}
+        <Ellipse
+          cx="80"
+          cy="68"
+          rx="48"
+          ry="11"
+          fill={palette.broth}
+          stroke="#000000"
+          strokeWidth="4"
+        />
+        <Circle
+          cx="58"
+          cy="64"
+          r="6"
+          fill={palette.bubbles[0]}
+          stroke="#000000"
+          strokeWidth="2.5"
+        />
+        <Circle
+          cx="98"
+          cy="63"
+          r="5"
+          fill={palette.bubbles[1]}
+          stroke="#000000"
+          strokeWidth="2.5"
+        />
+        <Circle
+          cx="78"
+          cy="61"
+          r="7"
+          fill={palette.bubbles[0]}
+          stroke="#000000"
+          strokeWidth="2.5"
+        />
+
+        {/* Tapa ligeramente levantada */}
+        <G transform="rotate(-7 80 54)">
+          <Path
+            d="M32 56 Q80 34 128 56 Z"
+            fill={palette.potAccent}
+            stroke="#000000"
+            strokeWidth="4"
+            strokeLinejoin="round"
+          />
+          <Circle
+            cx="80"
+            cy="39"
+            r="8"
+            fill={palette.badge}
+            stroke="#000000"
+            strokeWidth="3.5"
+          />
+        </G>
+
+        {/* Cuerpo de la olla */}
+        <Path
+          d="M30 70 L130 70 L122 126 Q120 138 106 138 L54 138 Q40 138 38 126 Z"
+          fill={palette.pot}
+          stroke="#000000"
+          strokeWidth="4.5"
+          strokeLinejoin="round"
+        />
+
+        {/* Brillo frontal neobrutalista */}
+        <Path
+          d="M44 82 L49 122"
+          stroke="#FFFFFF"
+          strokeWidth="5"
+          strokeLinecap="round"
+        />
+        <Rect
+          x="64"
+          y="94"
+          width="32"
+          height="18"
+          rx="4"
+          fill="#FFFBEB"
+          stroke="#000000"
+          strokeWidth="3"
+        />
+        <Circle cx="73" cy="103" r="2.5" fill="#111111" />
+        <Circle cx="87" cy="103" r="2.5" fill="#111111" />
+        <Path
+          d="M75 107 Q80 111 85 107"
+          fill="none"
+          stroke="#111111"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+      </G>
+    </Svg>
+  );
+};
+
+const PlateCutleryBadge = ({
   size = 160,
-  fill = "#4D4DFF",
-  stroke = "#000000",
-  strokeWidth = 6,
-  rotation = 0,
+  rotation = 10,
   style,
   overlayOpacity,
-  overlayColor,
+  overlayColor = theme.colors.primary,
 }) => (
   <Svg width={size} height={size} viewBox="0 0 160 160" style={style}>
     <G transform={`rotate(${rotation} 80 80)`}>
-      <G transform="translate(6 6)" opacity="0.2">
-        <Polygon
-          points="80,8 96,42 132,28 118,64 152,80 118,96 132,132 96,118 80,152 64,118 28,132 42,96 8,80 42,64 28,28 64,42"
-          fill="#000000"
-          stroke="none"
-        />
-      </G>
-      <Polygon
-        points="80,8 96,42 132,28 118,64 152,80 118,96 132,132 96,118 80,152 64,118 28,132 42,96 8,80 42,64 28,28 64,42"
-        fill={fill}
-        stroke={stroke}
-        strokeWidth={strokeWidth}
-      />
-      <Polygon
-        points="80,28 91,51 116,44 108,69 132,80 108,91 116,116 91,109 80,132 69,109 44,116 52,91 28,80 52,69 44,44 69,51"
-        fill="#FFF4CC"
-        stroke={stroke}
-        strokeWidth="4"
-      />
+      {/* Sombra dura del plato */}
+      <Circle cx="86" cy="86" r="54" fill="#000000" opacity="0.22" />
+
+      {/* Borde exterior del plato */}
       <Circle
         cx="80"
         cy="80"
-        r="20"
-        fill="#FFFFFF"
-        stroke={stroke}
-        strokeWidth="4"
+        r="54"
+        fill="#FFB703"
+        stroke="#000000"
+        strokeWidth="5"
       />
-      <Path
-        d="M80 62 L84 76 L98 80 L84 84 L80 98 L76 84 L62 80 L76 76 Z"
-        fill={fill}
-        stroke={stroke}
-        strokeWidth="3"
-        strokeLinejoin="round"
-      />
+      {/* Interior del plato */}
       <Circle
-        cx="49"
-        cy="47"
+        cx="80"
+        cy="80"
+        r="39"
+        fill="#FFFBEB"
+        stroke="#000000"
+        strokeWidth="3.5"
+      />
+
+      {/* Tenedor cruzado (diagonal /) */}
+      <G transform="rotate(-35 80 80)">
+        <Rect
+          x="75"
+          y="58"
+          width="10"
+          height="58"
+          rx="4"
+          fill="#8B5CF6"
+          stroke="#000000"
+          strokeWidth="3.5"
+        />
+        <Path
+          d="M68 36 L68 54 Q68 62 80 62 Q92 62 92 54 L92 36 Z"
+          fill="#FFFFFF"
+          stroke="#000000"
+          strokeWidth="3.5"
+          strokeLinejoin="round"
+        />
+        <Path
+          d="M74 36 L74 49 M80 36 L80 49 M86 36 L86 49"
+          stroke="#000000"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+      </G>
+
+      {/* Cuchara / Cuchillo cruzado (diagonal \) */}
+      <G transform="rotate(35 80 80)">
+        <Rect
+          x="75"
+          y="58"
+          width="10"
+          height="58"
+          rx="4"
+          fill="#22C55E"
+          stroke="#000000"
+          strokeWidth="3.5"
+        />
+        <Ellipse
+          cx="80"
+          cy="46"
+          rx="12"
+          ry="16"
+          fill="#FFFFFF"
+          stroke="#000000"
+          strokeWidth="3.5"
+        />
+      </G>
+
+      {/* Destellos neobrutalistas */}
+      <Circle
+        cx="38"
+        cy="44"
         r="6"
-        fill="#FFFFFF"
-        stroke={stroke}
+        fill="#FF4D4D"
+        stroke="#000000"
         strokeWidth="3"
       />
       <Circle
-        cx="113"
-        cy="113"
+        cx="122"
+        cy="114"
         r="5"
-        fill="#FFD84D"
-        stroke={stroke}
+        fill="#06B6D4"
+        stroke="#000000"
         strokeWidth="3"
       />
+
       {overlayOpacity ? (
-        <AnimatedPolygon
-          points="80,8 96,42 132,28 118,64 152,80 118,96 132,132 96,118 80,152 64,118 28,132 42,96 8,80 42,64 28,28 64,42"
+        <AnimatedCircle
+          cx="80"
+          cy="80"
+          r="54"
           fill={overlayColor}
           opacity={overlayOpacity}
-          stroke="none"
           pointerEvents="none"
         />
       ) : null}
@@ -131,9 +352,7 @@ export function GenerateMenu() {
   const [isSaving, setIsSaving] = useState(false);
   const [resetPressed, setResetPressed] = useState(false);
   const [savePressed, setSavePressed] = useState(false);
-  const [season, setSeason] = useState(getSeason());
-  const starColor = "#4D4DFF";
-  const treeScale = useRef(new Animated.Value(1)).current;
+  const [potFlavor, setPotFlavor] = useState(0);
   const starOverlayOpacity = useRef(new Animated.Value(0)).current;
 
   const { width: screenW } = Dimensions.get("window");
@@ -145,7 +364,7 @@ export function GenerateMenu() {
       {
         key: "dec1",
         size,
-        rotate: -3,
+        rotate: -4,
         left: -10,
         top: -15,
         opacity: 1,
@@ -181,57 +400,31 @@ export function GenerateMenu() {
     [],
   );
 
-  // Color inicial aleatorio para la flor (evitar negro al inicio)
-  const initOnceRef = useRef(false);
-
-  // Inicializar estación actual (se actualiza al montar)
-  useEffect(() => {
-    if (initOnceRef.current) return;
-    initOnceRef.current = true;
-    setSeason(getSeason());
-  }, []);
-
-  // Vibración con desplazamiento bajo — el scale va en el árbol
-  const plantShakeAnimation = useMemo(
+  // Vibración de hervor al pulsar la olla
+  const potBoilAnimation = useMemo(
     () => ({
-      0: { transform: [{ translateX: 0 }] },
-      0.2: { transform: [{ translateX: -3 }] },
-      0.4: { transform: [{ translateX: 3 }] },
-      0.6: { transform: [{ translateX: -2 }] },
-      0.8: { transform: [{ translateX: 2 }] },
-      1: { transform: [{ translateX: 0 }] },
+      0: { transform: [{ translateX: 0 }, { translateY: 0 }, { scale: 1 }] },
+      0.2: {
+        transform: [{ translateX: -3 }, { translateY: -3 }, { scale: 1.06 }],
+      },
+      0.4: {
+        transform: [{ translateX: 3 }, { translateY: 0 }, { scale: 1.04 }],
+      },
+      0.6: {
+        transform: [{ translateX: -2 }, { translateY: -2 }, { scale: 1.03 }],
+      },
+      0.8: {
+        transform: [{ translateX: 2 }, { translateY: 0 }, { scale: 1.01 }],
+      },
+      1: { transform: [{ translateX: 0 }, { translateY: 0 }, { scale: 1 }] },
     }),
     [],
   );
 
-  const handleTreePress = useCallback(() => {
-    const seasons = ["spring", "summer", "autumn", "winter"];
-
-    setSeason((prev) => {
-      const currentIndex = seasons.indexOf(prev);
-      const nextIndex =
-        currentIndex === -1 ? 0 : (currentIndex + 1) % seasons.length;
-
-      return seasons[nextIndex];
-    });
-
-    // Pop sutil en el árbol
-    Animated.sequence([
-      Animated.timing(treeScale, {
-        toValue: 1.03,
-        duration: 120,
-        useNativeDriver: false,
-      }),
-      Animated.timing(treeScale, {
-        toValue: 1,
-        duration: 120,
-        useNativeDriver: false,
-      }),
-    ]).start();
-
-    // Vibración izquierda-derecha con poca amplitud al pulsar el árbol
-    plantRef.current?.animate?.(plantShakeAnimation, 450);
-  }, [plantShakeAnimation, treeScale]);
+  const handlePotPress = useCallback(() => {
+    setPotFlavor((prev) => (prev + 1) % POT_FLAVORS.length);
+    plantRef.current?.animate?.(potBoilAnimation, 450);
+  }, [potBoilAnimation]);
 
   const handleStarPress = useCallback(() => {
     // Lanzamos la animación de golpe + twist
@@ -303,12 +496,11 @@ export function GenerateMenu() {
 
   const getListRecipesName = useCallback(async () => {
     try {
-      const data = await getRecipes();
-      const dataName = data.map((item) => item.name);
-      const recipeList = dataName
+      const data = await getRecipes("name");
+      const recipeList = data
         .map((item) => ({
-          label: item.trim(),
-          value: item.trim(),
+          label: item.name.trim(),
+          value: item.name.trim(),
         }))
         .sort((a, b) => a.label.localeCompare(b.label));
 
@@ -316,7 +508,7 @@ export function GenerateMenu() {
     } catch (error) {
       handleError(error, "No se pudieron cargar las recetas");
     }
-  }, [handleError]); // Añadir handleError como dependencia
+  }, [handleError]);
 
   const loadMenuFromSupabase = useCallback(async () => {
     try {
@@ -379,20 +571,17 @@ export function GenerateMenu() {
     try {
       setIsSaving(true);
 
-      for (const day of DAYS_OF_WEEK) {
-        const draftValue = draftMenu[day] ?? "";
-        const savedValue = weekMenu[day] ?? "";
+      const changedDays = DAYS_OF_WEEK.filter(
+        (day) => (draftMenu[day] ?? "") !== (weekMenu[day] ?? ""),
+      ).map((day) => ({
+        id: day,
+        menu_data: draftMenu[day] || "",
+      }));
 
-        if (draftValue === savedValue) {
-          continue;
-        }
+      const { error } = await actualizarRecetaDelDia(changedDays);
 
-        const valueToSend = draftValue || "";
-        const { error } = await actualizarRecetaDelDia(day, valueToSend);
-
-        if (error) {
-          throw error;
-        }
+      if (error) {
+        throw error;
       }
 
       setweekMenu({ ...draftMenu });
@@ -409,13 +598,15 @@ export function GenerateMenu() {
     try {
       setIsResetting(true);
 
-      for (const dia of DAYS_OF_WEEK) {
-        const { error } = await actualizarRecetaDelDia(dia, " ");
+      const emptyDays = DAYS_OF_WEEK.map((dia) => ({
+        id: dia,
+        menu_data: " ",
+      }));
+      const { error } = await actualizarRecetaDelDia(emptyDays);
 
-        if (error) {
-          console.error(`Error al resetear ${dia}:`, error);
-          throw error;
-        }
+      if (error) {
+        console.error("Error al resetear menú:", error);
+        throw error;
       }
 
       const updatedWeekMenu = {};
@@ -435,7 +626,7 @@ export function GenerateMenu() {
     } finally {
       setIsResetting(false);
     }
-  }, [handleError]); // Añadir handleError como dependencia
+  }, [handleError]);
 
   const confirmResetMenu = useCallback(() => {
     // Mostramos el modal de confirmación en lugar del Alert
@@ -491,11 +682,10 @@ export function GenerateMenu() {
                   top: d.top ?? 0,
                 }}
               >
-                <SeasonalTree
+                <SteamingPot
                   size={d.size}
-                  season={season}
+                  flavorIndex={potFlavor}
                   rotation={d.rotate}
-                  flowerScaleValue={treeScale}
                 />
               </Animatable.View>
             );
@@ -508,14 +698,11 @@ export function GenerateMenu() {
               top: starDecoration.top,
             }}
           >
-            <DecorStar
+            <PlateCutleryBadge
               size={starDecoration.size}
-              fill={starColor}
-              stroke={starDecoration.stroke}
-              strokeWidth={starDecoration.strokeWidth}
               rotation={starDecoration.rotate}
               overlayOpacity={starOverlayOpacity}
-              overlayColor={theme.colors.danger}
+              overlayColor={theme.colors.primary}
             />
           </Animatable.View>
         </View>
@@ -527,7 +714,7 @@ export function GenerateMenu() {
                 <Pressable
                   key={`hit_${d.key}`}
                   activeOpacity={1}
-                  onPress={handleTreePress}
+                  onPress={handlePotPress}
                   style={{
                     position: "absolute",
                     left: d.left ?? 0,
@@ -565,7 +752,12 @@ export function GenerateMenu() {
             },
           ]}
         >
-          <View style={styles.menuHeaderBar} />
+          <View style={styles.menuHeaderBar}>
+            <View style={styles.headerRivetRow}>
+              <View style={styles.panelRivet} />
+              <View style={styles.panelRivet} />
+            </View>
+          </View>
           <View style={{ zIndex: 1 }}>
             {DAYS_OF_WEEK.map((day) => (
               <WeekDayPicker
@@ -577,6 +769,10 @@ export function GenerateMenu() {
                 isLoading={isLoading}
               />
             ))}
+          </View>
+          <View style={styles.bottomRivetRow}>
+            <View style={styles.panelRivet} />
+            <View style={styles.panelRivet} />
           </View>
         </Animatable.View>
 
@@ -601,13 +797,14 @@ export function GenerateMenu() {
               disabled={!hasPendingChanges || isSaving}
               activeOpacity={0.9}
             >
+              <View style={styles.buttonTopHighlight} />
               <View style={styles.saveButtonContent}>
                 <MaterialCommunityIcons
                   name={isSaving ? "progress-clock" : "content-save"}
                   size={20}
                   color={
                     !hasPendingChanges || isSaving
-                      ? "#9CA3AF"
+                      ? theme.colors.textMuted
                       : theme.colors.ink
                   }
                   style={styles.saveButtonIcon}
@@ -649,10 +846,11 @@ export function GenerateMenu() {
               disabled={isResetting}
               activeOpacity={0.85}
             >
+              <View style={styles.buttonTopHighlight} />
               <MaterialCommunityIcons
                 name={isResetting ? "progress-clock" : "trash-can-outline"}
-                size={isNarrow ? 26 : 32}
-                color={isResetting ? theme.colors.textMuted : theme.colors.ink}
+                size={isNarrow ? 26 : 30}
+                color={isResetting ? theme.colors.textMuted : "#FFFFFF"}
                 style={styles.trashIcon}
               />
             </Pressable>
@@ -729,19 +927,41 @@ const styles = StyleSheet.create({
     position: "relative",
   },
   menuHeaderBar: {
-    height: 6,
+    height: 14,
     backgroundColor: theme.colors.primary,
+    borderBottomWidth: 3,
+    borderBottomColor: theme.colors.border,
     marginBottom: theme.spacing.sm,
     marginHorizontal: -theme.spacing.md,
     marginTop: -theme.spacing.md,
+    justifyContent: "center",
+    paddingHorizontal: 8,
+  },
+  headerRivetRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  bottomRivetRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginTop: 6,
+    marginBottom: -4,
+  },
+  panelRivet: {
+    width: 6,
+    height: 6,
+    borderRadius: 1,
+    backgroundColor: theme.colors.border,
   },
   menuContainer: {
     width: "100%",
-    backgroundColor: theme.colors.surface,
+    backgroundColor: theme.colors.surfaceAlt,
     borderRadius: 0,
     padding: theme.spacing.md,
-    ...outline({ width: 3 }),
-    ...hardShadow({ x: 4, y: 4, elevation: 8 }),
+    ...outline({ width: 3.5 }),
+    ...hardShadow({ x: 5, y: 5, elevation: 8 }),
     zIndex: 1,
   },
   decorationsWrap: {
@@ -765,7 +985,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    marginTop: theme.spacing.lg,
+    marginTop: theme.spacing.xl,
     gap: theme.spacing.lg,
   },
   saveWrap: {
@@ -786,7 +1006,7 @@ const styles = StyleSheet.create({
     transform: [{ translateX: 3 }, { translateY: 3 }],
   },
   saveShadowDisabled: {
-    opacity: 0.25,
+    opacity: 1,
     transform: [{ translateX: 4 }, { translateY: 4 }],
   },
   saveButton: {
@@ -799,10 +1019,23 @@ const styles = StyleSheet.create({
     ...outline({ width: 3 }),
     ...hardShadow({ x: 4, y: 4, elevation: 8 }),
     zIndex: 1,
+    position: "relative",
+    overflow: "hidden",
+  },
+  saveButtonPressed: {
+    transform: [{ translateX: 2 }, { translateY: 2 }],
   },
   saveButtonDisabled: {
-    backgroundColor: "#FFE8A3",
-    ...outline({ width: 3, color: "#8C8C8C" }),
+    backgroundColor: "#E8E2D2",
+    ...outline({ width: 3, color: theme.colors.border }),
+  },
+  buttonTopHighlight: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 3,
+    backgroundColor: "rgba(255,255,255,0.55)",
   },
   saveButtonContent: {
     flexDirection: "row",
@@ -814,24 +1047,27 @@ const styles = StyleSheet.create({
   },
   saveButtonText: {
     fontSize: theme.fontSize.base,
-    fontFamily: theme.fonts.bold,
-    fontWeight: "normal",
+    fontFamily: theme.fonts.extrabold,
     color: theme.colors.ink,
     textAlign: "center",
+    textTransform: "uppercase",
+    letterSpacing: 0.6,
   },
   saveButtonTextDisabled: {
     fontSize: theme.fontSize.base,
-    color: "#9CA3AF",
+    color: theme.colors.textMuted,
     fontFamily: theme.fonts.bold,
-    fontWeight: "normal",
     textAlign: "center",
+    textTransform: "uppercase",
+    letterSpacing: 0.6,
   },
   saveButtonTextHighlight: {
     fontSize: theme.fontSize.base,
-    fontFamily: theme.fonts.bold,
-    fontWeight: "normal",
+    fontFamily: theme.fonts.extrabold,
     color: theme.colors.ink,
     textAlign: "center",
+    textTransform: "uppercase",
+    letterSpacing: 0.6,
   },
   trashWrap: {
     height: 52,
@@ -864,6 +1100,8 @@ const styles = StyleSheet.create({
     ...outline({ width: 3 }),
     ...hardShadow({ x: 4, y: 4, elevation: 8 }),
     zIndex: 1,
+    position: "relative",
+    overflow: "hidden",
   },
   trashButtonPressed: {
     transform: [{ translateX: 2 }, { translateY: 2 }],
@@ -875,6 +1113,6 @@ const styles = StyleSheet.create({
   },
   trashIcon: {
     textAlign: "center",
-    color: theme.colors.ink,
+    color: "#FFFFFF",
   },
 });

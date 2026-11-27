@@ -1,7 +1,9 @@
-import { MaterialCommunityIcons } from "@expo/vector-icons";
+import {
+  MaterialCommunityIcons,
+  MaterialIcons as Icon,
+} from "@expo/vector-icons";
 import { useState } from "react";
 import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
-import Icon from "react-native-vector-icons/MaterialIcons";
 
 import { saveRecipe } from "../data/api";
 import { hardShadow, outline, theme } from "../utils/theme";
@@ -64,14 +66,13 @@ const AddFormRecipe = () => {
   };
 
   const handleSubmit = () => {
-    if (recipe.image === "") {
-      recipe.image =
-        "https://i.pinimg.com/564x/5d/fb/70/5dfb70fe26266074c99911272330eb03.jpg";
-    }
+    const defaultImage =
+      "https://i.pinimg.com/564x/5d/fb/70/5dfb70fe26266074c99911272330eb03.jpg";
 
     // Convertir los ingredientes y pasos a formato simple antes de enviar
     const recipeToSave = {
       ...recipe,
+      image: recipe.image.trim() || defaultImage,
       ingredients: recipe.ingredients.map((ing) => ing.text),
       preparation: recipe.preparation.map((step) => step.text),
     };

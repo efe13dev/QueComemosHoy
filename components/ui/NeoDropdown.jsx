@@ -3,7 +3,6 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import {
   Animated,
   Dimensions,
-  InteractionManager,
   Keyboard,
   Modal,
   Pressable,
@@ -15,6 +14,8 @@ import {
 } from "react-native";
 
 import { hardShadow, outline, theme } from "../../utils/theme";
+
+import NeoTitle from "./NeoTitle";
 
 // Utilidades simples para convertir hex -> rgba
 
@@ -34,16 +35,6 @@ function hexToRgb(hex) {
   const b = bigint & 255;
 
   return { r, g, b };
-}
-
-function hexToRgba(hex, alpha = 1) {
-  try {
-    const { r, g, b } = hexToRgb(hex);
-
-    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-  } catch (_e) {
-    return hex; // fallback
-  }
 }
 
 // Mezcla un color con blanco para obtener un tinte opaco y suave
@@ -80,8 +71,8 @@ export default function NeoDropdown({
   const label = selected?.label || placeholder;
 
   const accent = accentColor || theme.colors.primary;
-  const panelBg = tintWithWhite(accent, 0.92);
-  const selectedBg = hexToRgba(accent, 0.16);
+  const panelBg = tintWithWhite(accent, 0.9);
+  const selectedBg = tintWithWhite(accent, 0.65);
 
   const dismissNativeFocus = useCallback(() => {
     TextInput.State.currentlyFocusedInput?.()?.blur?.();
@@ -118,9 +109,7 @@ export default function NeoDropdown({
         useNativeDriver: true,
       }),
     ]).start(() => {
-      InteractionManager.runAfterInteractions(() => {
-        dismissNativeFocus();
-      });
+      dismissNativeFocus();
     });
   }, [backdropOpacity, dismissNativeFocus, panelScale, panelTranslateY]);
 
@@ -148,10 +137,7 @@ export default function NeoDropdown({
       if (finished) {
         setOpen(false);
         setIsVisible(false);
-
-        InteractionManager.runAfterInteractions(() => {
-          dismissNativeFocus();
-        });
+        dismissNativeFocus();
       }
     });
   }, [backdropOpacity, dismissNativeFocus, panelScale, panelTranslateY]);
@@ -188,8 +174,7 @@ export default function NeoDropdown({
         <Animated.View style={[styles.backdrop, { opacity: backdropOpacity }]}>
           <Animated.View
             style={[
-              styles.panel,
-              { backgroundColor: panelBg },
+              styles.panelWrap,
               {
                 opacity: isVisible ? 1 : 0,
                 transform: [
@@ -199,58 +184,106 @@ export default function NeoDropdown({
               },
             ]}
           >
-            <View style={[styles.headerBar, { backgroundColor: accent }]} />
-            <Text style={[styles.title, { textShadowColor: accent }]}>
-              {modalTitle}
-            </Text>
-            <ScrollView
-              contentContainerStyle={styles.listContent}
-              keyboardShouldPersistTaps="handled"
-              showsVerticalScrollIndicator={false}
-            >
-              {items.map((item, idx) => {
-                const isSelected = item.value === value;
+            <View style={styles.panelShadow} />
+            <View style={[styles.panel, { backgroundColor: panelBg }]}>
+              <View style={[styles.headerBar, { backgroundColor: accent }]}>
+                <View style={styles.rivetRow}>
+                  <View style={styles.rivet} />
+                  <View style={styles.rivet} />
+                </View>
+              </View>
 
-                return (
-                  <Pressable
-                    key={`${item.value}-${idx}`}
-                    style={[
-                      styles.item,
-                      isSelected && [
-                        styles.itemSelected,
-                        { backgroundColor: selectedBg, borderColor: accent },
-                      ],
-                    ]}
-                    onPress={() => {
-                      onValueChange?.(item.value);
-                      animateClose();
-                    }}
-                    focusable={false}
-                  >
-                    <Text
-                      style={[
-                        styles.itemText,
-                        isSelected && [
-                          styles.itemTextSelected,
-                          { textShadowColor: accent },
-                        ],
-                      ]}
-                      numberOfLines={1}
-                      ellipsizeMode="tail"
-                    >
-                      {item.label}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-            </ScrollView>
-            <Pressable
-              style={styles.closeBtn}
-              onPress={animateClose}
-              focusable={false}
-            >
-              <Text style={styles.closeBtnText}>Cancelar</Text>
-            </Pressable>
+              <NeoTitle
+                text={modalTitle}
+                fontSize={19}
+                marginBottom={theme.spacing.sm}
+              />
+
+              <ScrollView
+                contentContainerStyle={styles.listContent}
+                keyboardShouldPersistTaps="handled"
+                showsVerticalScrollIndicator={false}
+              >
+                {items.map((item, idx) => {
+                  const isSelected = item.value === value;
+
+                  return (
+                    <View key={`${item.value}-${idx}`} style={styles.itemWrap}>
+                      <View
+                        style={[
+                          styles.itemShadow,
+                          isSelected && {
+                            backgroundColor: theme.colors.border,
+                          },
+                        ]}
+                      />
+                      <Pressable
+                        style={({ pressed }) => [
+                          styles.item,
+                          isSelected && [
+                            styles.itemSelected,
+                            { backgroundColor: selectedBg },
+                          ],
+                          pressed && styles.itemPressed,
+                        ]}
+                        onPress={() => {
+                          onValueChange?.(item.value);
+                          animateClose();
+                        }}
+                        focusable={false}
+                      >
+                        <View
+                          style={[
+                            styles.itemStripe,
+                            { backgroundColor: accent },
+                          ]}
+                        />
+                        <Text
+                          style={[
+                            styles.itemText,
+                            isSelected && styles.itemTextSelected,
+                          ]}
+                          numberOfLines={1}
+                          ellipsizeMode="tail"
+                        >
+                          {item.label}
+                        </Text>
+                        {isSelected ? (
+                          <View
+                            style={[
+                              styles.selectedBadge,
+                              { backgroundColor: accent },
+                            ]}
+                          >
+                            <Text style={styles.selectedBadgeText}>★</Text>
+                          </View>
+                        ) : null}
+                      </Pressable>
+                    </View>
+                  );
+                })}
+              </ScrollView>
+
+              <View style={styles.closeBtnWrap}>
+                <View style={styles.closeBtnShadow} />
+                <Pressable
+                  style={({ pressed }) => [
+                    styles.closeBtn,
+                    pressed && styles.closeBtnPressed,
+                  ]}
+                  onPress={animateClose}
+                  focusable={false}
+                >
+                  <View style={styles.closeBtnHighlight} />
+                  <Text style={styles.closeBtnText}>Cerrar</Text>
+                </Pressable>
+              </View>
+
+              <View style={styles.bottomRivetRow}>
+                <View style={styles.rivet} />
+                <View style={styles.rivet} />
+              </View>
+            </View>
           </Animated.View>
         </Animated.View>
       </Modal>
@@ -284,75 +317,176 @@ const styles = StyleSheet.create({
     fontStyle: "italic",
   },
 
-  // Modal / Panel
+  // Modal / Panel estilo bloque Super Mario
   backdrop: {
     flex: 1,
-    backgroundColor: "rgba(0,0,0,0.35)",
+    backgroundColor: "rgba(0,0,0,0.45)",
     justifyContent: "center",
     alignItems: "center",
     paddingHorizontal: theme.spacing.lg,
   },
-  panel: {
+  panelWrap: {
     width: Math.min(width * 0.9, 480),
-    maxHeight: height * 0.7,
+    maxHeight: height * 0.74,
+    paddingRight: 6,
+    paddingBottom: 6,
+    position: "relative",
+  },
+  panelShadow: {
+    position: "absolute",
+    left: 6,
+    top: 6,
+    right: 0,
+    bottom: 0,
+    backgroundColor: theme.colors.border,
+  },
+  panel: {
+    width: "100%",
+    maxHeight: "100%",
     borderRadius: 0,
     padding: theme.spacing.md,
-    ...outline({ width: 3 }),
+    ...outline({ width: 3.5 }),
     ...hardShadow({ x: 4, y: 4, elevation: 8 }),
   },
   headerBar: {
-    height: 8,
+    height: 14,
     backgroundColor: theme.colors.primary,
-    marginBottom: theme.spacing.sm,
+    borderBottomWidth: 3,
+    borderBottomColor: theme.colors.border,
+    marginBottom: theme.spacing.md,
+    marginHorizontal: -theme.spacing.md,
+    marginTop: -theme.spacing.md,
+    justifyContent: "center",
+    paddingHorizontal: 8,
   },
-  title: {
-    fontSize: 18,
-    color: theme.colors.textDark,
-    fontFamily: theme.fonts.bold,
-    textAlign: "center",
-    marginBottom: theme.spacing.sm,
-    textShadowColor: theme.colors.primary,
-    textShadowOffset: { width: 2, height: 2 },
-    textShadowRadius: 0,
+  rivetRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  bottomRivetRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginTop: 8,
+    marginBottom: -4,
+  },
+  rivet: {
+    width: 6,
+    height: 6,
+    borderRadius: 1,
+    backgroundColor: theme.colors.border,
   },
   listContent: {
-    paddingBottom: theme.spacing.md,
+    paddingBottom: theme.spacing.sm,
+    paddingRight: 4,
+  },
+  itemWrap: {
+    position: "relative",
+    marginVertical: 4,
+    paddingRight: 3,
+    paddingBottom: 3,
+  },
+  itemShadow: {
+    position: "absolute",
+    left: 3,
+    top: 3,
+    right: 0,
+    bottom: 0,
+    backgroundColor: theme.colors.border,
   },
   item: {
-    backgroundColor: theme.colors.surfaceAlt,
+    backgroundColor: theme.colors.surface,
     borderRadius: 0,
-    paddingVertical: theme.spacing.sm,
-    paddingHorizontal: theme.spacing.md,
-    marginVertical: 4,
-    ...outline({ width: 2 }),
+    paddingVertical: 11,
+    paddingHorizontal: 14,
+    paddingLeft: 18,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    position: "relative",
+    overflow: "hidden",
+    ...outline({ width: 2.5 }),
   },
   itemSelected: {
-    borderColor: theme.colors.primary,
-    backgroundColor: "rgba(255,183,3,0.12)",
+    ...outline({ width: 3 }),
+  },
+  itemPressed: {
+    transform: [{ translateX: 1.5 }, { translateY: 1.5 }],
+  },
+  itemStripe: {
+    position: "absolute",
+    left: 0,
+    top: 0,
+    bottom: 0,
+    width: 6,
   },
   itemText: {
+    flex: 1,
     color: theme.colors.textDark,
     fontSize: 15,
     fontFamily: theme.fonts.medium,
+    marginRight: 8,
   },
   itemTextSelected: {
-    textShadowColor: theme.colors.primary,
-    textShadowOffset: { width: 2, height: 2 },
-    textShadowRadius: 0,
-    fontFamily: theme.fonts.bold,
+    fontFamily: theme.fonts.extrabold,
+    color: theme.colors.ink,
+  },
+  selectedBadge: {
+    width: 24,
+    height: 24,
+    alignItems: "center",
+    justifyContent: "center",
+    ...outline({ width: 2 }),
+  },
+  selectedBadgeText: {
+    fontSize: 12,
+    fontFamily: theme.fonts.extrabold,
+    color: theme.colors.ink,
+  },
+  closeBtnWrap: {
+    marginTop: theme.spacing.md,
+    position: "relative",
+    paddingRight: 4,
+    paddingBottom: 4,
+  },
+  closeBtnShadow: {
+    position: "absolute",
+    left: 4,
+    top: 4,
+    right: 0,
+    bottom: 0,
+    backgroundColor: theme.colors.border,
   },
   closeBtn: {
-    marginTop: theme.spacing.sm,
-    backgroundColor: theme.colors.surfaceAlt,
+    backgroundColor: theme.colors.accent,
     borderRadius: 0,
-    padding: theme.spacing.sm,
+    paddingVertical: 11,
     alignItems: "center",
+    justifyContent: "center",
+    position: "relative",
+    overflow: "hidden",
     ...outline({ width: 3 }),
-    ...hardShadow({ x: 3, y: 3, elevation: 6 }),
+  },
+  closeBtnPressed: {
+    transform: [{ translateX: 2 }, { translateY: 2 }],
+  },
+  closeBtnHighlight: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 3,
+    backgroundColor: "rgba(255,255,255,0.45)",
   },
   closeBtnText: {
-    color: theme.colors.textDark,
-    fontSize: 16,
-    fontFamily: theme.fonts.bold,
+    color: "#FFFFFF",
+    fontSize: 15,
+    fontFamily: theme.fonts.extrabold,
+    textTransform: "uppercase",
+    letterSpacing: 1,
+    textShadowColor: "#000000",
+    textShadowOffset: { width: 1.5, height: 1.5 },
+    textShadowRadius: 0,
   },
 });

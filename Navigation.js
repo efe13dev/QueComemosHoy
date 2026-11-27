@@ -4,6 +4,10 @@ import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
+import {
+  SafeAreaProvider,
+  useSafeAreaInsets,
+} from "react-native-safe-area-context";
 
 import AddRecipe from "./screens/AddRecipeScreen";
 import DetailRecipe from "./screens/DetailRecipeScreen";
@@ -101,22 +105,26 @@ function RecipesStack() {
   );
 }
 
-// Configuración de tabs con sus colores activos
+// Configuración de tabs con sus colores de bloque estilo Mario HUD
 const TAB_CONFIG = {
-  Home: { label: "Inicio", activeColor: "#FF7A00", shadowColor: "#FF7A00" },
+  Home: {
+    label: "Inicio",
+    activeColor: theme.colors.ink,
+    badgeBg: theme.colors.primary,
+  },
   MyRecipesScreen: {
     label: "Mis recetas",
-    activeColor: theme.colors.secondary,
-    shadowColor: theme.colors.primary,
+    activeColor: "#FFFFFF",
+    badgeBg: theme.colors.secondary,
   },
   AddRecipeScreen: {
     label: "Añadir receta",
-    activeColor: theme.colors.success,
-    shadowColor: theme.colors.primary,
+    activeColor: theme.colors.ink,
+    badgeBg: theme.colors.success,
   },
 };
 
-function TabLabel({ focused, color, routeName }) {
+function TabLabel({ focused, routeName }) {
   const cfg = TAB_CONFIG[routeName];
 
   return (
@@ -124,11 +132,10 @@ function TabLabel({ focused, color, routeName }) {
       style={[
         tabStyles.label,
         {
-          color,
-          fontSize: focused ? 13 : theme.fontSize.xs,
-          fontFamily: focused ? theme.fonts.bold : theme.fonts.medium,
-          textShadowColor: cfg?.shadowColor || theme.colors.primary,
-          letterSpacing: focused ? 0.8 : 0.3,
+          color: theme.colors.ink,
+          fontSize: focused ? 12 : theme.fontSize.xs,
+          fontFamily: focused ? theme.fonts.extrabold : theme.fonts.medium,
+          letterSpacing: focused ? 0.6 : 0.2,
         },
       ]}
     >
@@ -137,9 +144,19 @@ function TabLabel({ focused, color, routeName }) {
   );
 }
 
-function TabIcon({ focused, color, children }) {
+function TabIcon({ focused, routeName, children }) {
+  const cfg = TAB_CONFIG[routeName];
+
   return (
-    <View style={[tabStyles.iconWrap, focused ? tabStyles.iconFocused : null]}>
+    <View
+      style={[
+        tabStyles.iconWrap,
+        focused && [
+          tabStyles.iconFocused,
+          { backgroundColor: cfg?.badgeBg || theme.colors.primary },
+        ],
+      ]}
+    >
       {children}
     </View>
   );
@@ -150,51 +167,60 @@ const tabStyles = StyleSheet.create({
     backgroundColor: theme.colors.surfaceAlt,
     borderTopWidth: 4,
     borderTopColor: theme.colors.border,
-    height: 68,
-    paddingBottom: 6,
     paddingTop: 6,
     ...outline({ width: 3 }),
     ...hardShadow({ x: 0, y: -2, elevation: 8 }),
   },
   label: {
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 0,
-    marginTop: -4,
+    marginTop: 2,
   },
   iconWrap: {
     alignItems: "center",
     justifyContent: "center",
-    width: 40,
-    height: 36,
+    width: 48,
+    height: 32,
   },
   iconFocused: {
+    ...outline({ width: 2.5 }),
     ...hardShadow({ x: 2, y: 2, elevation: 4 }),
-    transform: [{ scale: 1.1 }],
+    transform: [{ translateY: -2 }],
   },
 });
 
 function MyTabs() {
+  const insets = useSafeAreaInsets();
+  const bottomInset = Math.max(insets.bottom, 8);
+
   return (
     <Tab.Navigator
       screenOptions={{
-        tabBarStyle: tabStyles.bar,
-        tabBarActiveTintColor: theme.colors.accent,
-        tabBarInactiveTintColor: theme.colors.textDark,
+        tabBarStyle: [
+          tabStyles.bar,
+          {
+            height: 64 + bottomInset,
+            paddingBottom: bottomInset,
+          },
+        ],
+        tabBarActiveTintColor: theme.colors.ink,
+        tabBarInactiveTintColor: theme.colors.textMuted,
       }}
     >
       <Tab.Screen
         name="Home"
         component={HomeStack}
         options={{
-          tabBarLabel: ({ focused, color }) => (
-            <TabLabel focused={focused} color={color} routeName="Home" />
+          tabBarLabel: ({ focused }) => (
+            <TabLabel focused={focused} routeName="Home" />
           ),
           tabBarIcon: ({ color, focused }) => (
-            <TabIcon focused={focused} color={color}>
-              <FontAwesome name="home" size={focused ? 28 : 24} color={color} />
+            <TabIcon focused={focused} routeName="Home">
+              <FontAwesome
+                name="home"
+                size={22}
+                color={focused ? TAB_CONFIG.Home.activeColor : color}
+              />
             </TabIcon>
           ),
-          tabBarActiveTintColor: TAB_CONFIG.Home.activeColor,
           headerShown: false,
         }}
       />
@@ -202,19 +228,18 @@ function MyTabs() {
         name="MyRecipesScreen"
         component={RecipesStack}
         options={{
-          tabBarLabel: ({ focused, color }) => (
-            <TabLabel
-              focused={focused}
-              color={color}
-              routeName="MyRecipesScreen"
-            />
+          tabBarLabel: ({ focused }) => (
+            <TabLabel focused={focused} routeName="MyRecipesScreen" />
           ),
           tabBarIcon: ({ color, focused }) => (
-            <TabIcon focused={focused} color={color}>
-              <Entypo name="bowl" size={focused ? 28 : 24} color={color} />
+            <TabIcon focused={focused} routeName="MyRecipesScreen">
+              <Entypo
+                name="bowl"
+                size={21}
+                color={focused ? TAB_CONFIG.MyRecipesScreen.activeColor : color}
+              />
             </TabIcon>
           ),
-          tabBarActiveTintColor: TAB_CONFIG.MyRecipesScreen.activeColor,
           headerShown: false,
         }}
       />
@@ -222,23 +247,18 @@ function MyTabs() {
         name="AddRecipeScreen"
         component={AddRecipe}
         options={{
-          tabBarLabel: ({ focused, color }) => (
-            <TabLabel
-              focused={focused}
-              color={color}
-              routeName="AddRecipeScreen"
-            />
+          tabBarLabel: ({ focused }) => (
+            <TabLabel focused={focused} routeName="AddRecipeScreen" />
           ),
           tabBarIcon: ({ color, focused }) => (
-            <TabIcon focused={focused} color={color}>
+            <TabIcon focused={focused} routeName="AddRecipeScreen">
               <Ionicons
                 name="add-circle"
-                size={focused ? 28 : 24}
-                color={color}
+                size={23}
+                color={focused ? TAB_CONFIG.AddRecipeScreen.activeColor : color}
               />
             </TabIcon>
           ),
-          tabBarActiveTintColor: TAB_CONFIG.AddRecipeScreen.activeColor,
           headerShown: false,
         }}
       />
@@ -258,8 +278,10 @@ export default function Navigation() {
   }, []);
 
   return (
-    <NavigationContainer>
-      {isSplashScreenVisible ? <SplashScreen /> : <MyTabs />}
-    </NavigationContainer>
+    <SafeAreaProvider>
+      <NavigationContainer>
+        {isSplashScreenVisible ? <SplashScreen /> : <MyTabs />}
+      </NavigationContainer>
+    </SafeAreaProvider>
   );
 }

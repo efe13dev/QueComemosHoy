@@ -3,28 +3,27 @@
 
 export const theme = {
   colors: {
-    // Base neobrutalista: alto contraste y colores saturados
-    background: "#F5F5F5", // blanco periódico suave, elimina tonos salmón
+    // Base neobrutalista + Super Mario: fondo crema cálido de alto contraste
+    background: "#FFF8E7",
     surface: "#FFFFFF",
-    surfaceAlt: "#FFFFFF",
-    surfaceElevated: "#F0F0F0",
+    surfaceAlt: "#FFFDF7",
+    surfaceElevated: "#F4EFE0",
 
     // Tinta/negro para contornos y texto
     ink: "#111111",
     textDark: "#111111",
     textMuted: "#4B5563",
 
-    // Paleta vibrante
-    primary: "#FFB703", // amarillo cálido saturado
-    accent: "#FF4D4D", // rojo vivo
-    success: "#22C55E", // verde vivo
+    // Paleta vibrante estilo Super Mario
+    primary: "#FFB703", // amarillo bloque ?
+    accent: "#FF3B30", // rojo Mario vivo
+    success: "#22C55E", // verde tubería / Yoshi
     danger: "#FF1F1F", // rojo alerta
     secondary: "#8B5CF6", // violeta
+    sky: "#38BDF8", // azul cielo Mario
 
     // Contornos negros gruesos por defecto
     border: "#000000",
-    borderLight: "#FFEED6", // para compat con bevel retro
-    borderDark: "#D2B48C",
 
     shadow: "rgba(0,0,0,0.9)", // sombra dura por defecto
   },
@@ -51,6 +50,7 @@ export const theme = {
     medium: "Sora_600SemiBold",
     bold: "Sora_700Bold",
     extrabold: "Sora_800ExtraBold",
+    mario: "NewSuperMarioFontU",
   },
   fontSize: {
     xs: 11,
@@ -66,38 +66,6 @@ export const theme = {
     relaxed: 1.75,
   },
 };
-
-// Utilidad para crear un efecto biselado retro (3D) en contenedores
-export const bevel = ({
-  light = theme.colors.borderLight,
-  dark = theme.colors.borderDark,
-  width = 1,
-} = {}) => ({
-  borderTopColor: light,
-  borderLeftColor: light,
-  borderBottomColor: dark,
-  borderRightColor: dark,
-  borderTopWidth: width,
-  borderLeftWidth: width,
-  borderBottomWidth: width,
-  borderRightWidth: width,
-});
-
-// Sombra suave con compatibilidad iOS/Android
-export const retroShadow = ({
-  color = theme.colors.shadow,
-  x = 0,
-  y = 2,
-  opacity = 0.25,
-  radius = 3.84,
-  elevation = 4,
-} = {}) => ({
-  shadowColor: color,
-  shadowOffset: { width: x, height: y },
-  shadowOpacity: opacity,
-  shadowRadius: radius,
-  elevation,
-});
 
 // Contorno negro grueso (neobrutalismo)
 export const outline = ({ color = theme.colors.border, width = 3 } = {}) => ({
