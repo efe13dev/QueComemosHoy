@@ -126,6 +126,8 @@ const WeekDayPicker = ({
                 modalTitle={`Receta del ${capitalizedDay}`}
                 onValueChange={handleValueChange}
                 accentColor={dayBackgroundColor}
+                searchable
+                searchPlaceholder="Buscar comida..."
                 onPressIn={() => setPickerPressed(true)}
                 onPressOut={() => setPickerPressed(false)}
               />

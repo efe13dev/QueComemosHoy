@@ -3,8 +3,8 @@
   "version": "3.3.0",
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
-    "start": "expo start",
-    "android": "expo start --android",
+    "start": "set REACT_NATIVE_PACKAGER_HOSTNAME=127.0.0.1&& expo start --localhost",
+    "android": "set REACT_NATIVE_PACKAGER_HOSTNAME=127.0.0.1&& expo start --android --localhost",
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "eslint . --ext .js,.jsx",

@@ -40,216 +40,31 @@ const ITEM_COLORS = [
   { border: theme.colors.accent, bg: "#FFF0F0", icon: "fire" },
 ];
 
-const BG_ICONS = [
-  {
-    name: "silverware-fork-knife",
-    top: 50,
-    left: 10,
-    size: 34,
-    rotate: "-15deg",
-    color: theme.colors.primary,
-  },
-  {
-    name: "pot-steam",
-    top: 110,
-    right: 20,
-    size: 30,
-    rotate: "10deg",
-    color: theme.colors.secondary,
-  },
-  {
-    name: "food-apple-outline",
-    top: 180,
-    left: 45,
-    size: 28,
-    rotate: "20deg",
-    color: theme.colors.accent,
-  },
-  {
-    name: "chef-hat",
-    top: 250,
-    right: 40,
-    size: 32,
-    rotate: "-8deg",
-    color: theme.colors.success,
-  },
-  {
-    name: "fire",
-    top: 320,
-    left: 12,
-    size: 28,
-    rotate: "12deg",
-    color: theme.colors.accent,
-  },
-  {
-    name: "leaf",
-    top: 390,
-    right: 10,
-    size: 30,
-    rotate: "-20deg",
-    color: theme.colors.success,
-  },
-  {
-    name: "pizza",
-    top: 455,
-    left: 50,
-    size: 32,
-    rotate: "8deg",
-    color: theme.colors.primary,
-  },
-  {
-    name: "food-drumstick-outline",
-    top: 520,
-    right: 30,
-    size: 28,
-    rotate: "-12deg",
-    color: theme.colors.secondary,
-  },
-  {
-    name: "cup-outline",
-    top: 590,
-    left: 18,
-    size: 26,
-    rotate: "18deg",
-    color: theme.colors.primary,
-  },
-  {
-    name: "carrot",
-    top: 660,
-    right: 15,
-    size: 30,
-    rotate: "-10deg",
-    color: theme.colors.success,
-  },
-  {
-    name: "egg-outline",
-    top: 730,
-    left: 40,
-    size: 28,
-    rotate: "15deg",
-    color: theme.colors.accent,
-  },
-  {
-    name: "noodles",
-    top: 800,
-    right: 25,
-    size: 30,
-    rotate: "-18deg",
-    color: theme.colors.secondary,
-  },
-  {
-    name: "fish",
-    top: 870,
-    left: 8,
-    size: 32,
-    rotate: "6deg",
-    color: theme.colors.primary,
-  },
-  {
-    name: "bread-slice-outline",
-    top: 940,
-    right: 35,
-    size: 28,
-    rotate: "-22deg",
-    color: theme.colors.accent,
-  },
-  {
-    name: "cookie-outline",
-    top: 1010,
-    left: 48,
-    size: 28,
-    rotate: "14deg",
-    color: theme.colors.secondary,
-  },
-  {
-    name: "blender-outline",
-    top: 1080,
-    right: 18,
-    size: 30,
-    rotate: "-5deg",
-    color: theme.colors.success,
-  },
-  {
-    name: "silverware-variant",
-    top: 1150,
-    left: 15,
-    size: 30,
-    rotate: "10deg",
-    color: theme.colors.primary,
-  },
-  {
-    name: "food-steak",
-    top: 1220,
-    right: 22,
-    size: 28,
-    rotate: "-14deg",
-    color: theme.colors.accent,
-  },
-  {
-    name: "kettle-outline",
-    top: 1290,
-    left: 42,
-    size: 28,
-    rotate: "8deg",
-    color: theme.colors.secondary,
-  },
-  {
-    name: "fruit-cherries",
-    top: 1360,
-    right: 12,
-    size: 30,
-    rotate: "-10deg",
-    color: theme.colors.success,
-  },
-  {
-    name: "food-croissant",
-    top: 1430,
-    left: 10,
-    size: 32,
-    rotate: "16deg",
-    color: theme.colors.primary,
-  },
-  {
-    name: "mushroom-outline",
-    top: 1500,
-    right: 38,
-    size: 28,
-    rotate: "-18deg",
-    color: theme.colors.accent,
-  },
-  {
-    name: "ice-cream",
-    top: 1570,
-    left: 35,
-    size: 30,
-    rotate: "6deg",
-    color: theme.colors.secondary,
-  },
-  {
-    name: "corn",
-    top: 1640,
-    right: 15,
-    size: 28,
-    rotate: "-12deg",
-    color: theme.colors.success,
-  },
-  {
-    name: "chili-mild-outline",
-    top: 1710,
-    left: 20,
-    size: 30,
-    rotate: "20deg",
-    color: theme.colors.accent,
-  },
-  {
-    name: "pot-mix-outline",
-    top: 1780,
-    right: 28,
-    size: 32,
-    rotate: "-8deg",
-    color: theme.colors.primary,
-  },
-];
+const CATEGORY_THEMES = {
+  Pollo: { bg: theme.colors.primary, text: theme.colors.ink },
+  "Pasta & Arroces": { bg: "#FB923C", text: theme.colors.ink },
+  Pescados: { bg: "#38BDF8", text: theme.colors.ink },
+  Verduras: { bg: theme.colors.success, text: theme.colors.ink },
+  "Otras carnes": { bg: theme.colors.accent, text: "#FFFFFF" },
+  Guisos: { bg: theme.colors.secondary, text: "#FFFFFF" },
+};
+
+const CATEGORIES = Object.keys(CATEGORY_THEMES);
+
+const DEFAULT_CATEGORY_THEME = { bg: theme.colors.secondary, text: "#FFFFFF" };
+
+const SectionHeader = ({ title, color }) => (
+  <View style={styles.sectionHeaderWrap}>
+    <View style={styles.sectionHeaderShadow} />
+    <View style={[styles.sectionHeader, { backgroundColor: color }]}>
+      <Text style={styles.sectionHeaderText}>{title}</Text>
+      <View style={[styles.rivet, styles.rivetTopLeft]} />
+      <View style={[styles.rivet, styles.rivetTopRight]} />
+      <View style={[styles.rivet, styles.rivetBottomLeft]} />
+      <View style={[styles.rivet, styles.rivetBottomRight]} />
+    </View>
+  </View>
+);
 
 const DetailRecipe = ({ route }) => {
   const { id } = route.params;
@@ -257,7 +72,6 @@ const DetailRecipe = ({ route }) => {
   const [recipe, setRecipe] = useState();
   const [isEditing, setIsEditing] = useState(false);
   const [updatedRecipe, setUpdatedRecipe] = useState({});
-  const [inputHeights, setInputHeights] = useState({});
   const [modalVisible, setModalVisible] = useState(false);
   const [successModalVisible, setSuccessModalVisible] = useState(false);
   const [updateModalVisible, setUpdateModalVisible] = useState(false);
@@ -327,6 +141,8 @@ const DetailRecipe = ({ route }) => {
       ].filter(Boolean),
     [recipe],
   );
+
+  const catTheme = CATEGORY_THEMES[recipe?.category] || DEFAULT_CATEGORY_THEME;
 
   // Generador de ID único
   const generateUniqueId = useCallback(
@@ -444,12 +260,10 @@ const DetailRecipe = ({ route }) => {
     });
   }, []);
 
-  // Función para manejar el cambio de altura del input
-  const handleContentSizeChange = useCallback((id, height) => {
-    setInputHeights((prev) =>
-      prev[id] === height ? prev : { ...prev, [id]: height },
-    );
-  }, []);
+  const handleCancel = useCallback(() => {
+    setUpdatedRecipe(recipe);
+    setIsEditing(false);
+  }, [recipe]);
 
   const handleShare = useCallback(async () => {
     try {
@@ -523,6 +337,7 @@ const DetailRecipe = ({ route }) => {
 
     return (
       <View key={item.id ?? `${content}-${idx}`} style={styles.listItemWrapper}>
+        <View style={styles.listItemShadow} />
         <View
           style={[
             styles.readItemCard,
@@ -538,48 +353,29 @@ const DetailRecipe = ({ route }) => {
   const renderEditableInputRow = ({
     item,
     idx,
-    isLast,
     canRemove,
-    onAddPress,
     onRemovePress,
-    inputStyle,
     inputProps = {},
   }) => {
     const colorSet = ITEM_COLORS[idx % ITEM_COLORS.length];
 
-    const composedInputStyle = [
-      styles.input,
-      styles.inputInsideRow,
-      {
-        borderLeftWidth: 6,
-        borderLeftColor: colorSet.border,
-        backgroundColor: colorSet.bg,
-      },
-      ...(Array.isArray(inputStyle) ? inputStyle : [inputStyle]),
-    ].filter(Boolean);
-
     return (
       <View key={item.id ?? `edit-${idx}`} style={styles.editItemWrapper}>
-        <View style={styles.inputRow}>
-          <TextInput {...inputProps} style={composedInputStyle} />
-          <View style={styles.inputActions}>
-            {isLast && onAddPress ? (
-              <Pressable
-                style={[styles.actionButton, styles.addButton]}
-                onPress={onAddPress}
-              >
-                <Icon name="add" size={18} color="#FFF" />
-              </Pressable>
-            ) : null}
-            {canRemove && onRemovePress ? (
-              <Pressable
-                style={[styles.actionButton, styles.removeButton]}
-                onPress={onRemovePress}
-              >
-                <Icon name="remove" size={18} color="#FFF" />
-              </Pressable>
-            ) : null}
-          </View>
+        <View style={styles.editRowShadow} />
+        <View style={styles.editRowCard}>
+          <View
+            style={[styles.editRowStrip, { backgroundColor: colorSet.border }]}
+          />
+          <TextInput {...inputProps} style={styles.editRowInput} />
+          {canRemove && onRemovePress ? (
+            <Pressable
+              style={[styles.actionButton, styles.removeButton]}
+              onPress={onRemovePress}
+              accessibilityLabel="Eliminar fila"
+            >
+              <Icon name="remove" size={18} color="#FFF" />
+            </Pressable>
+          ) : null}
         </View>
       </View>
     );
@@ -596,25 +392,6 @@ const DetailRecipe = ({ route }) => {
         removeClippedSubviews={false}
       >
         <View style={styles.scrollContent}>
-          <View style={styles.bgIconsLayer} pointerEvents="none">
-            {BG_ICONS.map((ic, i) => (
-              <MaterialCommunityIcons
-                key={`bg-${i}`}
-                name={ic.name}
-                size={ic.size}
-                color={ic.color}
-                style={[
-                  styles.bgIcon,
-                  {
-                    top: ic.top,
-                    left: ic.left,
-                    right: ic.right,
-                    transform: [{ rotate: ic.rotate }],
-                  },
-                ]}
-              />
-            ))}
-          </View>
           <StatusBar
             barStyle="dark-content"
             backgroundColor="transparent"
@@ -669,62 +446,54 @@ const DetailRecipe = ({ route }) => {
                   colors={["transparent", "rgba(0,0,0,0.4)"]}
                   style={styles.imageOverlay}
                 />
-                <View style={styles.imageDivider} />
+                <View
+                  style={[
+                    styles.imageDivider,
+                    { backgroundColor: catTheme.bg },
+                  ]}
+                />
                 {!sharing && (
-                  <Pressable style={styles.updateButton} onPress={handleUpdate}>
-                    <View style={styles.iconStack}>
+                  <View style={styles.actionsRow}>
+                    <Pressable
+                      style={[styles.actionFab, styles.actionFabEdit]}
+                      onPress={handleUpdate}
+                      accessibilityLabel="Editar receta"
+                      activeOpacity={0.85}
+                    >
                       <MaterialCommunityIcons
                         name="pencil"
-                        size={28}
-                        color={theme.colors.border}
-                        style={styles.iconShadow}
+                        size={26}
+                        color={theme.colors.ink}
                       />
-                      <MaterialCommunityIcons
-                        name="pencil"
-                        size={28}
-                        color="#FFFFFF"
-                      />
-                    </View>
-                  </Pressable>
-                )}
-                {!sharing && (
-                  <Pressable style={styles.button} onPress={showAlert}>
-                    <View style={styles.iconStack}>
+                    </Pressable>
+                    {!isEditing && (
+                      <Pressable
+                        style={[styles.actionFab, styles.actionFabShare]}
+                        onPress={handleShare}
+                        disabled={sharing}
+                        accessibilityLabel="Compartir receta"
+                        activeOpacity={0.85}
+                      >
+                        <MaterialCommunityIcons
+                          name="share-variant"
+                          size={26}
+                          color="#FFFFFF"
+                        />
+                      </Pressable>
+                    )}
+                    <Pressable
+                      style={[styles.actionFab, styles.actionFabDelete]}
+                      onPress={showAlert}
+                      accessibilityLabel="Eliminar receta"
+                      activeOpacity={0.85}
+                    >
                       <MaterialCommunityIcons
                         name="delete"
-                        size={28}
-                        color={theme.colors.border}
-                        style={styles.iconShadow}
-                      />
-                      <MaterialCommunityIcons
-                        name="delete"
-                        size={28}
+                        size={26}
                         color="#FFFFFF"
                       />
-                    </View>
-                  </Pressable>
-                )}
-                {!isEditing && !sharing && (
-                  <Pressable
-                    style={styles.shareButton}
-                    onPress={handleShare}
-                    disabled={sharing}
-                    activeOpacity={0.8}
-                  >
-                    <View style={styles.iconStack}>
-                      <MaterialCommunityIcons
-                        name="share-variant"
-                        size={28}
-                        color={theme.colors.border}
-                        style={styles.iconShadow}
-                      />
-                      <MaterialCommunityIcons
-                        name="share-variant"
-                        size={28}
-                        color="#FFFFFF"
-                      />
-                    </View>
-                  </Pressable>
+                    </Pressable>
+                  </View>
                 )}
               </View>
             )}
@@ -739,9 +508,34 @@ const DetailRecipe = ({ route }) => {
                   }
                 />
                 <Text style={styles.label}>Categoría</Text>
-                {recipe && (
-                  <Text style={styles.categoryText}>{recipe.category}</Text>
-                )}
+                <View style={styles.categoryChipsRow}>
+                  {CATEGORIES.map((cat) => {
+                    const chipTheme = CATEGORY_THEMES[cat];
+                    const selected = updatedRecipe.category === cat;
+
+                    return (
+                      <Pressable
+                        key={cat}
+                        onPress={() =>
+                          setUpdatedRecipe({ ...updatedRecipe, category: cat })
+                        }
+                        style={[
+                          styles.categoryChip,
+                          selected && { backgroundColor: chipTheme.bg },
+                        ]}
+                      >
+                        <Text
+                          style={[
+                            styles.categoryChipText,
+                            selected && { color: chipTheme.text },
+                          ]}
+                        >
+                          {cat}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
                 <Text style={styles.label}>Tiempo (min)</Text>
                 <TextInput
                   style={styles.input}
@@ -791,23 +585,15 @@ const DetailRecipe = ({ route }) => {
                   autoCorrect={false}
                   autoCapitalize="none"
                 />
-                <Text style={styles.label}>Ingredientes</Text>
+                <SectionHeader
+                  title="Ingredientes"
+                  color={theme.colors.secondary}
+                />
                 {updatedRecipe?.ingredients?.map((ingredient, idx) =>
                   renderEditableInputRow({
                     item: ingredient,
                     idx,
-                    isLast:
-                      ingredient.id ===
-                      updatedRecipe?.ingredients[
-                        updatedRecipe.ingredients.length - 1
-                      ]?.id,
-                    canRemove:
-                      (updatedRecipe?.ingredients?.length ?? 0) > 1 &&
-                      ingredient.id !==
-                        updatedRecipe?.ingredients[
-                          updatedRecipe.ingredients.length - 1
-                        ]?.id,
-                    onAddPress: () => addInput("ingredients"),
+                    canRemove: (updatedRecipe?.ingredients?.length ?? 0) > 1,
                     onRemovePress: () =>
                       removeInput("ingredients", ingredient.id),
                     inputProps: {
@@ -815,59 +601,85 @@ const DetailRecipe = ({ route }) => {
                       onChangeText: (text) =>
                         handleIngredientChange(text, ingredient.id),
                       multiline: true,
-                      textAlignVertical: "top",
-                      onContentSizeChange: (e) =>
-                        handleContentSizeChange(
-                          ingredient.id,
-                          e.nativeEvent.contentSize.height + 20,
-                        ),
-                    },
-                    inputStyle: {
-                      height: Math.max(50, inputHeights[ingredient.id] || 50),
                     },
                   }),
                 )}
-                <Text style={styles.label}>Preparación</Text>
+                <Pressable
+                  style={({ pressed }) => [
+                    styles.addItemButton,
+                    pressed && styles.addItemButtonPressed,
+                  ]}
+                  onPress={() => addInput("ingredients")}
+                >
+                  <View style={styles.saveButtonShine} />
+                  <Icon name="add" size={18} color={theme.colors.ink} />
+                  <Text style={styles.addItemButtonText}>
+                    Añadir ingrediente
+                  </Text>
+                </Pressable>
+                <SectionHeader
+                  title="Preparación"
+                  color={theme.colors.success}
+                />
                 {updatedRecipe?.preparation?.map((step, idx) =>
                   renderEditableInputRow({
                     item: step,
                     idx,
-                    isLast:
-                      step.id ===
-                      updatedRecipe?.preparation[
-                        updatedRecipe.preparation.length - 1
-                      ]?.id,
-                    canRemove:
-                      (updatedRecipe?.preparation?.length ?? 0) > 1 &&
-                      step.id !==
-                        updatedRecipe?.preparation[
-                          updatedRecipe.preparation.length - 1
-                        ]?.id,
-                    onAddPress: () => addInput("preparation"),
+                    canRemove: (updatedRecipe?.preparation?.length ?? 0) > 1,
                     onRemovePress: () => removeInput("preparation", step.id),
                     inputProps: {
                       value: step.text,
                       onChangeText: (text) =>
                         handlePreparationChange(text, step.id),
                       multiline: true,
-                      textAlignVertical: "top",
-                      onContentSizeChange: (e) =>
-                        handleContentSizeChange(
-                          step.id,
-                          e.nativeEvent.contentSize.height + 20,
-                        ),
                       blurOnSubmit: true,
                       onSubmitEditing: () => {},
                     },
-                    inputStyle: [
-                      styles.preparationInput,
-                      { height: Math.max(50, inputHeights[step.id] || 50) },
-                    ],
                   }),
                 )}
-                <Pressable style={styles.saveButton} onPress={handleSave}>
-                  <Text style={styles.buttonText}>Guardar</Text>
+                <Pressable
+                  style={({ pressed }) => [
+                    styles.addItemButton,
+                    pressed && styles.addItemButtonPressed,
+                  ]}
+                  onPress={() => addInput("preparation")}
+                >
+                  <View style={styles.saveButtonShine} />
+                  <Icon name="add" size={18} color={theme.colors.ink} />
+                  <Text style={styles.addItemButtonText}>Añadir paso</Text>
                 </Pressable>
+                <View style={styles.editButtonsRow}>
+                  <Pressable
+                    style={({ pressed }) => [
+                      styles.cancelButton,
+                      pressed && styles.saveButtonPressed,
+                    ]}
+                    onPress={handleCancel}
+                  >
+                    <View style={styles.saveButtonShine} />
+                    <MaterialCommunityIcons
+                      name="close"
+                      size={20}
+                      color="#FFFFFF"
+                    />
+                    <Text style={styles.cancelButtonText}>Cancelar</Text>
+                  </Pressable>
+                  <Pressable
+                    style={({ pressed }) => [
+                      styles.saveButton,
+                      pressed && styles.saveButtonPressed,
+                    ]}
+                    onPress={handleSave}
+                  >
+                    <View style={styles.saveButtonShine} />
+                    <MaterialCommunityIcons
+                      name="content-save"
+                      size={20}
+                      color={theme.colors.ink}
+                    />
+                    <Text style={styles.buttonText}>Guardar</Text>
+                  </Pressable>
+                </View>
               </>
             ) : (
               recipe && (
@@ -891,7 +703,13 @@ const DetailRecipe = ({ route }) => {
                       <Text style={styles.metaText}>{recipe.people} pers.</Text>
                     </View>
                     {!!recipe.category && (
-                      <View style={[styles.metaCard, styles.metaAccent]}>
+                      <View
+                        style={[
+                          styles.metaCard,
+                          styles.metaAccent,
+                          { borderLeftColor: catTheme.bg },
+                        ]}
+                      >
                         <MaterialCommunityIcons
                           name="tag-outline"
                           size={20}
@@ -906,11 +724,12 @@ const DetailRecipe = ({ route }) => {
                 </>
               )
             )}
-            {recipe && (
+            {!isEditing && recipe && (
               <>
-                <Text style={styles.titleIngredientsInstructions}>
-                  Ingredientes:
-                </Text>
+                <SectionHeader
+                  title="Ingredientes"
+                  color={theme.colors.secondary}
+                />
                 <View style={styles.containerIngredientsInstructions}>
                   {recipe.ingredients?.map((ingredient, idx) =>
                     renderDecoratedItem(
@@ -921,9 +740,10 @@ const DetailRecipe = ({ route }) => {
                   )}
                 </View>
                 <View style={styles.sectionDivider} />
-                <Text style={styles.titleIngredientsInstructions}>
-                  Preparación:
-                </Text>
+                <SectionHeader
+                  title="Preparación"
+                  color={theme.colors.success}
+                />
                 <View style={styles.containerIngredientsInstructions}>
                   {recipe.preparation?.map((step, idx) =>
                     renderDecoratedItem(step, idx, `${idx + 1}. ${step.text}`),
@@ -953,8 +773,16 @@ const DetailRecipe = ({ route }) => {
                 style={styles.shareHeroOverlay}
               />
               {recipe.category ? (
-                <View style={styles.shareCategoryBadge}>
-                  <Text style={styles.shareCategoryText} numberOfLines={1}>
+                <View
+                  style={[
+                    styles.shareCategoryBadge,
+                    { backgroundColor: catTheme.bg },
+                  ]}
+                >
+                  <Text
+                    style={[styles.shareCategoryText, { color: catTheme.text }]}
+                    numberOfLines={1}
+                  >
                     {recipe.category}
                   </Text>
                 </View>
@@ -1070,19 +898,6 @@ const styles = StyleSheet.create({
   scrollContent: {
     position: "relative",
   },
-  bgIconsLayer: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    zIndex: 0,
-    overflow: "hidden",
-  },
-  bgIcon: {
-    position: "absolute",
-    opacity: 0.15,
-  },
   container: {
     flexGrow: 1,
     backgroundColor: "transparent",
@@ -1107,29 +922,30 @@ const styles = StyleSheet.create({
     height: "100%",
     resizeMode: "cover",
   },
-  button: {
-    position: "absolute",
-    top: 18,
-    right: 18,
-    backgroundColor: theme.colors.danger,
-    width: 52,
-    height: 52,
-    alignItems: "center",
-    justifyContent: "center",
-    ...outline({ width: 4 }),
-    ...hardShadow({ x: 4, y: 4, elevation: 8 }),
-  },
-  shareButton: {
+  actionsRow: {
     position: "absolute",
     bottom: 18,
-    right: 18,
-    backgroundColor: theme.colors.secondary,
+    right: 14,
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  actionFab: {
     width: 52,
     height: 52,
     alignItems: "center",
     justifyContent: "center",
-    ...outline({ width: 4 }),
+    marginLeft: 12,
+    ...outline({ width: 3 }),
     ...hardShadow({ x: 4, y: 4, elevation: 8 }),
+  },
+  actionFabEdit: {
+    backgroundColor: theme.colors.primary,
+  },
+  actionFabShare: {
+    backgroundColor: theme.colors.secondary,
+  },
+  actionFabDelete: {
+    backgroundColor: theme.colors.danger,
   },
   imageOverlay: {
     position: "absolute",
@@ -1158,23 +974,58 @@ const styles = StyleSheet.create({
     textShadowRadius: 0,
     letterSpacing: 1.2,
   },
-  titleIngredientsInstructions: {
+  sectionHeaderWrap: {
+    position: "relative",
+    width: "100%",
+    marginTop: 25,
+    marginBottom: 16,
+    zIndex: 10,
+  },
+  sectionHeaderShadow: {
+    position: "absolute",
+    left: 4,
+    top: 4,
+    right: -4,
+    bottom: -4,
+    backgroundColor: theme.colors.border,
+  },
+  sectionHeader: {
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    ...outline({ width: 3 }),
+  },
+  sectionHeaderText: {
     fontSize: theme.fontSize.xl,
     fontFamily: theme.fonts.bold,
-    marginTop: 25,
-    marginBottom: 12,
     color: "#FFFFFF",
-    width: "100%",
-    paddingVertical: 10,
-    paddingHorizontal: 14,
-    backgroundColor: theme.colors.secondary,
-    ...outline({ width: 3 }),
-    ...hardShadow({ x: 3, y: 3, elevation: 12 }),
     textAlign: "left",
     letterSpacing: 0.8,
     textTransform: "uppercase",
-    position: "relative",
-    zIndex: 10,
+    textShadowColor: theme.colors.border,
+    textShadowOffset: { width: 2, height: 2 },
+    textShadowRadius: 0,
+  },
+  rivet: {
+    position: "absolute",
+    width: 8,
+    height: 8,
+    backgroundColor: theme.colors.border,
+  },
+  rivetTopLeft: {
+    top: 5,
+    left: 5,
+  },
+  rivetTopRight: {
+    top: 5,
+    right: 5,
+  },
+  rivetBottomLeft: {
+    bottom: 5,
+    left: 5,
+  },
+  rivetBottomRight: {
+    bottom: 5,
+    right: 5,
   },
   containerIngredientsInstructions: {
     paddingHorizontal: 10,
@@ -1231,19 +1082,19 @@ const styles = StyleSheet.create({
     borderLeftWidth: 8,
     borderLeftColor: theme.colors.border,
     ...outline({ width: 3 }),
-    ...hardShadow({ x: 4, y: 4, elevation: 8 }),
-    marginBottom: 10,
+  },
+  listItemShadow: {
+    position: "absolute",
+    left: 4,
+    top: 4,
+    right: -4,
+    bottom: -4,
+    backgroundColor: theme.colors.border,
   },
   editItemWrapper: {
     width: "100%",
-    marginBottom: 14,
-    paddingHorizontal: 10,
-  },
-  inputActions: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginLeft: 8,
-    gap: 8,
+    marginBottom: 16,
+    paddingRight: 4,
   },
   metaText: {
     marginLeft: 8,
@@ -1266,36 +1117,12 @@ const styles = StyleSheet.create({
     borderLeftColor: theme.colors.accent,
     backgroundColor: "#FFF0F0",
   },
-  iconStack: {
-    position: "relative",
-    width: 28,
-    height: 28,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  iconShadow: {
-    position: "absolute",
-    left: 3,
-    top: 3,
-  },
-  updateButton: {
-    position: "absolute",
-    top: 18,
-    left: 18,
-    backgroundColor: theme.colors.primary,
-    width: 52,
-    height: 52,
-    alignItems: "center",
-    justifyContent: "center",
-    ...outline({ width: 4 }),
-    ...hardShadow({ x: 4, y: 4, elevation: 8 }),
-  },
   input: {
     minHeight: 50,
     marginBottom: 15,
     paddingHorizontal: 15,
     paddingVertical: 10,
-    width: "85%",
+    width: "100%",
     fontSize: 16,
     backgroundColor: theme.colors.surface,
     color: theme.colors.textDark,
@@ -1305,15 +1132,28 @@ const styles = StyleSheet.create({
     ...hardShadow({ x: 3, y: 3, elevation: 6 }),
   },
   saveButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
     backgroundColor: theme.colors.success,
     paddingVertical: 12,
     paddingHorizontal: 25,
     borderRadius: 0,
-    marginTop: 20,
-    marginBottom: 30,
-    alignSelf: "center",
+    overflow: "hidden",
     ...outline({ width: 3 }),
     ...hardShadow({ x: 4, y: 4, elevation: 8 }),
+  },
+  saveButtonPressed: {
+    transform: [{ translateX: 2 }, { translateY: 2 }],
+  },
+  saveButtonShine: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 4,
+    backgroundColor: "rgba(255,255,255,0.55)",
   },
   label: {
     fontSize: 18,
@@ -1323,25 +1163,102 @@ const styles = StyleSheet.create({
     width: "100%",
     color: theme.colors.textDark,
   },
-  inputRow: {
+  categoryChipsRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    marginBottom: 10,
+  },
+  categoryChip: {
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    marginRight: 10,
+    marginBottom: 10,
+    backgroundColor: theme.colors.surface,
+    ...outline({ width: 3 }),
+    ...hardShadow({ x: 3, y: 3, elevation: 5 }),
+  },
+  categoryChipText: {
+    fontFamily: theme.fonts.bold,
+    fontSize: 13,
+    color: theme.colors.ink,
+    textTransform: "uppercase",
+    letterSpacing: 0.5,
+  },
+  editButtonsRow: {
+    flexDirection: "row",
+    justifyContent: "center",
+    gap: 14,
+    marginTop: 24,
+    marginBottom: 34,
+  },
+  cancelButton: {
     flexDirection: "row",
     alignItems: "center",
-    width: "100%",
-    marginBottom: 0,
-    justifyContent: "space-between",
+    justifyContent: "center",
+    gap: 8,
+    backgroundColor: theme.colors.danger,
+    paddingVertical: 12,
+    paddingHorizontal: 22,
+    overflow: "hidden",
+    ...outline({ width: 3 }),
+    ...hardShadow({ x: 4, y: 4, elevation: 8 }),
   },
-  inputInsideRow: {
+  cancelButtonText: {
+    color: "#FFFFFF",
+    fontSize: 18,
+    fontWeight: "bold",
+  },
+  editRowShadow: {
+    position: "absolute",
+    left: 4,
+    top: 4,
+    right: -4,
+    bottom: -4,
+    backgroundColor: theme.colors.border,
+  },
+  editRowCard: {
+    flexDirection: "row",
+    alignItems: "stretch",
+    backgroundColor: theme.colors.surface,
+    overflow: "hidden",
+    ...outline({ width: 3 }),
+  },
+  editRowStrip: {
+    width: 10,
+  },
+  editRowInput: {
     flex: 1,
-    backgroundColor: "rgba(255, 255, 255, 0.9)",
-    marginBottom: 0,
-    borderLeftWidth: 8,
-    borderLeftColor: theme.colors.border,
+    minHeight: 48,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    fontSize: 16,
+    fontFamily: theme.fonts.regular,
+    color: theme.colors.textDark,
+    textAlignVertical: "top",
   },
-  singleLineInput: {
-    minHeight: 44,
-    height: 48,
-    paddingVertical: 8,
-    textAlignVertical: "center",
+  addItemButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
+    alignSelf: "flex-start",
+    backgroundColor: theme.colors.primary,
+    paddingVertical: 10,
+    paddingHorizontal: 18,
+    marginBottom: 10,
+    overflow: "hidden",
+    ...outline({ width: 3 }),
+    ...hardShadow({ x: 3, y: 3, elevation: 6 }),
+  },
+  addItemButtonPressed: {
+    transform: [{ translateX: 2 }, { translateY: 2 }],
+  },
+  addItemButtonText: {
+    color: theme.colors.ink,
+    fontFamily: theme.fonts.bold,
+    fontSize: 14,
+    textTransform: "uppercase",
+    letterSpacing: 0.5,
   },
   imageUrlInput: {
     width: "100%",
@@ -1356,13 +1273,9 @@ const styles = StyleSheet.create({
     borderRadius: 0,
     justifyContent: "center",
     alignItems: "center",
-    marginRight: 10,
+    marginHorizontal: 8,
     alignSelf: "center",
     ...outline({ width: 3 }),
-    ...hardShadow({ x: 3, y: 3, elevation: 6 }),
-  },
-  addButton: {
-    backgroundColor: theme.colors.primary,
   },
   removeButton: {
     backgroundColor: theme.colors.danger,
@@ -1371,20 +1284,6 @@ const styles = StyleSheet.create({
     color: theme.colors.ink,
     fontSize: 18,
     fontWeight: "bold",
-  },
-  categoryText: {
-    fontSize: 16,
-    width: "100%",
-    color: theme.colors.textDark,
-    fontStyle: "italic",
-  },
-  preparationInput: {
-    height: "auto",
-    minHeight: 50,
-    textAlignVertical: "top",
-    justifyContent: "flex-start",
-    paddingTop: 10,
-    paddingBottom: 10,
   },
   shareCaptureHost: {
     position: "absolute",

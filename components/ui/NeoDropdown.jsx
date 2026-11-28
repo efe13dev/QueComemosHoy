@@ -1,4 +1,4 @@
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { useCallback, useMemo, useRef, useState } from "react";
 import {
   Animated,
@@ -16,6 +16,16 @@ import {
 import { hardShadow, outline, theme } from "../../utils/theme";
 
 import NeoTitle from "./NeoTitle";
+
+// Normaliza texto quitando tildes para búsquedas insensibles a acentos
+function normalizeText(text = "") {
+  return text
+    .toString()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
 
 // Utilidades simples para convertir hex -> rgba
 
@@ -56,9 +66,12 @@ export default function NeoDropdown({
   onPressIn,
   onPressOut,
   modalTitle = "Selecciona receta",
+  searchable = false,
+  searchPlaceholder = "Buscar receta...",
 }) {
   const [open, setOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const backdropOpacity = useRef(new Animated.Value(0)).current;
   const panelTranslateY = useRef(new Animated.Value(28)).current;
   const panelScale = useRef(new Animated.Value(0.92)).current;
@@ -69,6 +82,16 @@ export default function NeoDropdown({
     [items, value],
   );
   const label = selected?.label || placeholder;
+
+  const filteredItems = useMemo(() => {
+    if (!searchable || !searchQuery.trim()) {
+      return items;
+    }
+
+    const query = normalizeText(searchQuery);
+
+    return items.filter((item) => normalizeText(item.label).includes(query));
+  }, [items, searchQuery, searchable]);
 
   const accent = accentColor || theme.colors.primary;
   const panelBg = tintWithWhite(accent, 0.9);
@@ -85,6 +108,7 @@ export default function NeoDropdown({
     }
 
     dismissNativeFocus();
+    setSearchQuery("");
     setOpen(true);
     setIsVisible(true);
     backdropOpacity.setValue(0);
@@ -199,12 +223,66 @@ export default function NeoDropdown({
                 marginBottom={theme.spacing.sm}
               />
 
+              {searchable ? (
+                <View style={styles.searchOuterWrap}>
+                  <View style={styles.searchShadow} />
+                  <View style={styles.searchContainer}>
+                    <View
+                      style={[
+                        styles.searchBadgeIcon,
+                        { backgroundColor: accent },
+                      ]}
+                    >
+                      <MaterialCommunityIcons
+                        name="magnify"
+                        size={20}
+                        color={
+                          accent === theme.colors.secondary ||
+                          accent === theme.colors.accent
+                            ? "#FFFFFF"
+                            : theme.colors.ink
+                        }
+                      />
+                    </View>
+                    <TextInput
+                      placeholder={searchPlaceholder}
+                      placeholderTextColor={theme.colors.textMuted}
+                      value={searchQuery}
+                      onChangeText={setSearchQuery}
+                      style={styles.searchInput}
+                      autoCorrect={false}
+                      returnKeyType="search"
+                    />
+                    {searchQuery !== "" ? (
+                      <Pressable
+                        style={styles.clearButton}
+                        onPress={() => setSearchQuery("")}
+                        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                      >
+                        <Ionicons
+                          name="close-circle"
+                          size={22}
+                          color={theme.colors.ink}
+                        />
+                      </Pressable>
+                    ) : null}
+                  </View>
+                </View>
+              ) : null}
+
               <ScrollView
                 contentContainerStyle={styles.listContent}
                 keyboardShouldPersistTaps="handled"
                 showsVerticalScrollIndicator={false}
               >
-                {items.map((item, idx) => {
+                {filteredItems.length === 0 ? (
+                  <View style={styles.emptyWrap}>
+                    <Text style={styles.emptyText}>
+                      No se encontraron comidas con "{searchQuery.trim()}"
+                    </Text>
+                  </View>
+                ) : null}
+                {filteredItems.map((item, idx) => {
                   const isSelected = item.value === value;
 
                   return (
@@ -376,6 +454,63 @@ const styles = StyleSheet.create({
     height: 6,
     borderRadius: 1,
     backgroundColor: theme.colors.border,
+  },
+  searchOuterWrap: {
+    marginBottom: theme.spacing.sm,
+    paddingRight: 3,
+    paddingBottom: 3,
+    position: "relative",
+  },
+  searchShadow: {
+    position: "absolute",
+    left: 3,
+    top: 3,
+    right: 0,
+    bottom: 0,
+    backgroundColor: theme.colors.border,
+  },
+  searchContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: theme.colors.surface,
+    height: 44,
+    position: "relative",
+    ...outline({ width: 2.5 }),
+  },
+  searchBadgeIcon: {
+    width: 40,
+    height: "100%",
+    borderRightWidth: 2.5,
+    borderRightColor: theme.colors.border,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  searchInput: {
+    flex: 1,
+    height: "100%",
+    paddingLeft: 10,
+    paddingRight: 34,
+    color: theme.colors.ink,
+    fontFamily: theme.fonts.medium,
+    fontSize: 14,
+  },
+  clearButton: {
+    position: "absolute",
+    right: 8,
+    top: "50%",
+    transform: [{ translateY: -11 }],
+  },
+  emptyWrap: {
+    paddingVertical: theme.spacing.lg,
+    paddingHorizontal: theme.spacing.md,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  emptyText: {
+    color: theme.colors.textMuted,
+    fontFamily: theme.fonts.medium,
+    fontSize: 14,
+    textAlign: "center",
   },
   listContent: {
     paddingBottom: theme.spacing.sm,
