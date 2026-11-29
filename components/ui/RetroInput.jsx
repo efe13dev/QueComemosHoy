@@ -8,6 +8,7 @@ export default function RetroInput({
   containerStyle,
   placeholderTextColor,
   autoGrow = false,
+  inputRef,
   ...props
 }) {
   const {
@@ -47,6 +48,7 @@ export default function RetroInput({
   return (
     <View style={[styles.wrapper, containerStyle]}>
       <TextInput
+        ref={inputRef}
         {...restProps}
         multiline={resolvedMultiline}
         onContentSizeChange={

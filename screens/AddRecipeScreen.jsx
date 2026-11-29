@@ -1,49 +1,124 @@
 import Constants from "expo-constants";
-import { StyleSheet, View } from "react-native";
-import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
+import { ScrollView, StyleSheet, View } from "react-native";
+import Svg, { Circle, G, Path, Rect } from "react-native-svg";
 
 import AddFormRecipe from "../components/AddFormRecipe";
-import DecorativeFoodBackground from "../components/ui/DecorativeFoodBackground";
-import NeoIcon from "../components/ui/NeoIcon";
 import NeoTitle from "../components/ui/NeoTitle";
 import { useResponsive } from "../hooks/useResponsive";
 import { theme } from "../utils/theme";
+
+const MarioAddRecipeBadge = ({ size = 64 }) => (
+  <Svg width={size} height={size} viewBox="0 0 120 120">
+    {/* Sombra dura del bloque */}
+    <Rect x="16" y="16" width="94" height="94" rx="14" fill="#000000" />
+
+    {/* Bloque verde tubería estilo Super Mario */}
+    <Rect
+      x="10"
+      y="10"
+      width="94"
+      height="94"
+      rx="14"
+      fill={theme.colors.success}
+      stroke="#000000"
+      strokeWidth="5"
+    />
+
+    {/* Brillo superior del bloque */}
+    <Path
+      d="M22 17 L92 17"
+      stroke="rgba(255,255,255,0.55)"
+      strokeWidth="4"
+      strokeLinecap="round"
+    />
+
+    {/* 4 Remaches en las esquinas */}
+    <Circle cx="21" cy="21" r="3" fill="#000000" />
+    <Circle cx="93" cy="21" r="3" fill="#000000" />
+    <Circle cx="21" cy="93" r="3" fill="#000000" />
+    <Circle cx="93" cy="93" r="3" fill="#000000" />
+
+    {/* Sombra de la libreta de recetas */}
+    <G transform="translate(3 3)" opacity="0.24">
+      <Rect x="32" y="28" width="46" height="58" rx="6" fill="#000000" />
+      <Circle cx="76" cy="74" r="16" fill="#000000" />
+    </G>
+
+    {/* Hoja de recetario */}
+    <Rect
+      x="32"
+      y="28"
+      width="46"
+      height="58"
+      rx="6"
+      fill="#FFFBEB"
+      stroke="#000000"
+      strokeWidth="4.5"
+    />
+    {/* Lomo rojo de la libreta */}
+    <Rect
+      x="32"
+      y="28"
+      width="11"
+      height="58"
+      rx="3"
+      fill={theme.colors.accent}
+      stroke="#000000"
+      strokeWidth="4"
+    />
+    {/* Líneas de texto de la receta */}
+    <Path
+      d="M50 42 L69 42 M50 53 L69 53 M50 64 L62 64"
+      stroke="#000000"
+      strokeWidth="4"
+      strokeLinecap="round"
+    />
+
+    {/* Moneda / Medalla dorada con símbolo + */}
+    <Circle
+      cx="76"
+      cy="74"
+      r="16"
+      fill={theme.colors.primary}
+      stroke="#000000"
+      strokeWidth="4.5"
+    />
+    <Path
+      d="M76 67 L76 81 M69 74 L83 74"
+      stroke="#000000"
+      strokeWidth="4.5"
+      strokeLinecap="round"
+    />
+  </Svg>
+);
 
 const AddRecipeScreen = () => {
   const { isNarrow } = useResponsive();
 
   return (
     <View style={styles.container}>
-      <DecorativeFoodBackground />
-      <View style={styles.iconContainer}>
-        <NeoIcon
-          name="notebook-plus"
-          size={isNarrow ? 36 : 48}
-          color={theme.colors.primary}
-          shadowColor="#000000"
-          shadowOffset={isNarrow ? 2 : 3}
-        />
-        <NeoTitle
-          text="Añade una receta"
-          fontSize={isNarrow ? theme.fontSize.lg : theme.fontSize.xl}
-          shadowColor={theme.colors.primary}
-          style={styles.titleSpacing}
-        />
-        <View style={[styles.headerBar, isNarrow && styles.headerBarNarrow]} />
-      </View>
-      <KeyboardAwareScrollView
+      <ScrollView
         contentContainerStyle={[
-          styles.scroll_container,
-          isNarrow && styles.scroll_containerNarrow,
+          styles.scrollContainer,
+          isNarrow && styles.scrollContainerNarrow,
         ]}
         keyboardShouldPersistTaps="handled"
-        enableOnAndroid
-        extraScrollHeight={0}
+        showsVerticalScrollIndicator={false}
       >
-        <View style={styles.form_container}>
+        <View style={styles.headerWrap}>
+          <MarioAddRecipeBadge size={isNarrow ? 58 : 64} />
+          <NeoTitle
+            text="Nueva receta"
+            fontSize={theme.fontSize.xl}
+            shadowColor={theme.colors.primary}
+            marginBottom={theme.spacing.xs}
+          />
+        </View>
+
+        <View style={styles.formContainer}>
           <AddFormRecipe />
         </View>
-      </KeyboardAwareScrollView>
+      </ScrollView>
     </View>
   );
 };
@@ -53,42 +128,23 @@ export default AddRecipeScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-
     backgroundColor: theme.colors.background,
   },
-  iconContainer: {
+  headerWrap: {
     alignItems: "center",
     paddingTop: Constants.statusBarHeight + 4,
-    paddingBottom: theme.spacing.lg,
-    gap: theme.spacing.sm,
+    marginBottom: theme.spacing.sm,
+    gap: 4,
   },
-  titleSpacing: {
-    marginTop: theme.spacing.sm,
+  scrollContainer: {
+    paddingHorizontal: 16,
+    paddingBottom: 24,
   },
-  headerBar: {
-    width: 80,
-    height: 5,
-    backgroundColor: theme.colors.primary,
-    marginTop: theme.spacing.xs,
+  scrollContainerNarrow: {
+    paddingHorizontal: 12,
+    paddingBottom: 20,
   },
-  headerBarNarrow: {
-    width: 60,
-    height: 4,
-  },
-  scroll_container: {
-    paddingTop: 20,
-    flexGrow: 1,
-    paddingHorizontal: 15,
-    paddingBottom: 48,
-  },
-  scroll_containerNarrow: {
-    paddingTop: 12,
-    paddingHorizontal: 10,
-    paddingBottom: 32,
-  },
-  form_container: {
-    flexGrow: 1,
-    marginTop: 10,
-    marginBottom: 0,
+  formContainer: {
+    width: "100%",
   },
 });
