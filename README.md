@@ -1,6 +1,6 @@
 # ¿Qué Comemos Hoy?
 
-![Versión](https://img.shields.io/badge/version-3.3.0-blue)
+![Versión](https://img.shields.io/badge/version-4.0.0-blue)
 ![Expo](https://img.shields.io/badge/Expo-58-000?logo=expo)
 ![React Native](https://img.shields.io/badge/React%20Native-0.88.1-61DAFB?logo=react)
 ![Supabase](https://img.shields.io/badge/Supabase-Postgres-3FCF8E?logo=supabase&logoColor=white)
